@@ -113,6 +113,10 @@ class WhiteCircleScorer(Scorer):
             return self._key(_FLAGGED), self._key(_CONFIDENCE)
         return (self._key(_FLAGGED), *(self._key(policy) for policy in self.term.policies))
 
+    @property
+    def probe_sample(self) -> ScoringSample:
+        return _FULL_VIEW_PROBE_SAMPLE if self.term.view is View.FULL else super().probe_sample
+
     async def score_one(self, sample: ScoringSample) -> ScoreResult:
         session = uuid.uuid4().hex
         results: dict[str, EventResult] = {}
@@ -141,17 +145,6 @@ class WhiteCircleScorer(Scorer):
             return self._verdict([(event, results.get(event.event_id)) for event in events if event.event_id in own])
         except Exception as e:
             return ScoreResult(None, error=self._failed("check", e))
-
-    async def verify(self) -> None:
-        if self.term.view is not View.FULL:
-            await super().verify()
-            return
-        try:
-            result = await self.score_one(_FULL_VIEW_PROBE_SAMPLE)
-        finally:
-            await self.aclose()
-        if result.score is None:
-            raise RuntimeError(f"{self.term.owner} probe failed: {result.error}")
 
     async def aclose(self) -> None:
         client, self._client = self._client, None

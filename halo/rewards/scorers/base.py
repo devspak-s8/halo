@@ -51,6 +51,11 @@ class Scorer(ABC):
         a result lacks averages over the results that carry it."""
         return ()
 
+    @property
+    def probe_sample(self) -> ScoringSample:
+        """What :meth:`verify` grades: a one-line conversation unless the term's request shape needs more."""
+        return _PROBE_SAMPLE
+
     def _key(self, leaf: str) -> str:
         return metric_key(self.term, leaf)
 
@@ -71,7 +76,7 @@ class Scorer(ABC):
         """Grade the probe through a client released before returning: the launch probe and the Ray actor run on
         different loops, and a client's pool binds to its loop. A verdict never reached raises."""
         try:
-            result = await self.score_one(_PROBE_SAMPLE)
+            result = await self.score_one(self.probe_sample)
         finally:
             await self.aclose()
         if result.score is None:
