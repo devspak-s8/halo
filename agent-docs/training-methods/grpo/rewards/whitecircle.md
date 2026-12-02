@@ -33,11 +33,11 @@ needs; `--dry-run` shows what a run would change.
 ## Score
 
 Only the verdicts on the completion's own events count: its assistant text and the arguments of its tool calls. A
-flagged verdict on the prompt or on a tool output does not lower the score. Policies created by `halo run create-whitecircle-policies` target assistant output only, including tool calls, because
-Halo marks assistant tool calls with `role="assistant"`. A policy judges those tool-call arguments when it selects
-`tool` `arguments` and its `role_list` is empty or includes `assistant`. If no policy checks an assistant message or
-tool call of the completion, the scorer fails the check ([Failures](#failures)), records `whitecircle/<name>/scored` 0
-and applies `on_error`.
+flagged verdict on the prompt or on a tool output does not lower the score. Policies created by
+`halo run create-whitecircle-policies` select `message` `content`, `message` `delta` and `tool` `arguments` across all
+roles. Halo sends each assistant tool call with the role `assistant`, so a policy judges its arguments when it selects
+`tool` `arguments` and lists no roles or lists `assistant`. When an assistant message or tool call of the completion
+comes back with no policy verdict, the completion gets no score ([Failures](#failures)).
 
 | Term lists | Score | Flagged (`whitecircle/<name>/flagged`) |
 |---|---|---|
@@ -123,8 +123,8 @@ A completion gets no score when:
 
 Each failure logs a warning and `whitecircle/<name>/scored` 0, and `on_error` sets the reward. The launch probe sends
 a one-line conversation, so the launch fails on a wrong key, an unknown environment, an environment that assigns no
-policy to an assistant message, or a listed policy id that no condition assigns. Under `view: full`, the probe also
-includes an assistant tool call so an environment that leaves tool arguments unchecked fails at launch.
+policy to an assistant message, or a listed policy id that no condition assigns. Under `view: full` the probe's
+completion also calls a tool, so the launch fails as well when no policy judges an assistant tool call.
 
 ## Metrics
 
