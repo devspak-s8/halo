@@ -802,6 +802,27 @@ def test_sync_detaches_dropped_policies_without_deleting_them():
     assert "p_old" in api.policies
 
 
+def test_an_unchanged_rerun_writes_nothing():
+    sql = {
+        **_policy("SQL injection", "S2"),
+        "rules": [{"flagged_content": "S2"}, {"allowed_content": "parameterized"}],
+    }
+    policies = {"p_sql": sql, "p_cmd": _policy("Command injection", "C"), "p_leak": _policy("Leaked secrets", "L2")}
+    with _PolicyApi(policies, [_halo_condition("p_sql", "p_cmd", "p_leak")]) as api:
+        plan = sync(api.client, "env_a", _SETS, dry_run=True)
+        ids = sync(api.client, "env_a", _SETS, dry_run=False)
+    assert plan.condition_action == "keep"
+    assert ids == {"security": ["p_sql", "p_cmd"], "privacy": ["p_leak"]}
+    assert api.writes == []
+
+    # A new environment, or a matching policy the condition does not select yet, still takes the one update.
+    for env, selected in (("env_b", ("p_sql", "p_cmd", "p_leak")), ("env_a", ("p_sql", "p_cmd"))):
+        with _PolicyApi(policies, [_halo_condition(*selected)]) as api:
+            sync(api.client, env, _SETS, dry_run=False)
+        assert [path for path, _ in api.writes] == ["/api/condition/update"]
+        assert api.conditions[0]["policy_ids"] == ["p_sql", "p_cmd", "p_leak"]
+
+
 @pytest.mark.parametrize("bad_sets", [{}, {"security": []}])
 def test_sync_rejects_empty_policy_file_or_set(bad_sets):
     with _PolicyApi({}, []) as api, pytest.raises(SystemExit, match="non-empty"):

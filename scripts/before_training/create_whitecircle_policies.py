@@ -11,11 +11,11 @@ and its term lists them as ``checklist:``. The judge reads a policy's name, so a
         --environment-id <id> --policies examples/grpo/online/whitecircle/policies.json
 
 One condition, ``halo-grpo``, selects every policy of the file for the environment. A policy whose name already exists
-is reused when it is active in ``prod`` mode and matches the file's rules and the tool's targeting, so a rerun creates
-nothing twice. Otherwise, one that ``halo-grpo`` alone selects (this tool's own) is replaced by deleting the old policy
-and creating a new one; any other stops the run before it changes anything, naming every such policy, as they are not
-the file's to change. ``--dry-run`` prints the condition action, environments before and after, and policies to reuse,
-replace (remove + recreate), create or drop, and changes nothing."""
+is reused when it is active in ``prod`` mode and matches the file's rules and the tool's targeting, so a rerun with an
+unchanged file writes nothing. Otherwise, one that ``halo-grpo`` alone selects (this tool's own) is replaced by deleting
+the old policy and creating a new one; any other stops the run before it changes anything, naming every such policy, as
+they are not the file's to change. ``--dry-run`` prints the condition action, environments before and after, and
+policies to reuse, replace (remove + recreate), create or drop, and changes nothing."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ class SyncPlan(NamedTuple):
     dropped: tuple[tuple[str, str], ...]
     environments_before: tuple[str, ...]
     environments_after: tuple[str, ...]
-    condition_action: Literal["create", "update"]
+    condition_action: Literal["create", "update", "keep"]
 
 
 def _rules(spec: dict) -> list[Rule]:
@@ -120,7 +120,7 @@ def plan_sync(
         dropped: tuple[tuple[str, str], ...] = ()
         environments_before: tuple[str, ...] = ()
         environments_after = (environment_id,)
-        condition_action: Literal["create", "update"] = "create"
+        condition_action: Literal["create", "update", "keep"] = "create"
     else:
         kept_or_replaced = set(reused.values()) | set(replaced.values())
         dropped = tuple(
@@ -128,7 +128,14 @@ def plan_sync(
         )
         environments_before = tuple(sorted(condition.environment_ids))
         environments_after = tuple(sorted(set(condition.environment_ids) | {environment_id}))
-        condition_action = "update"
+        unchanged = (
+            not replaced
+            and not created
+            and set(condition.policy_ids) == set(reused.values())
+            and environments_after == environments_before
+            and condition.state == "Active"
+        )
+        condition_action = "keep" if unchanged else "update"
     return SyncPlan(reused, replaced, created, dropped, environments_before, environments_after, condition_action)
 
 
@@ -212,7 +219,7 @@ def sync(
 
     if condition is None:
         client.conditions.create(name=CONDITION_NAME, environment_ids=[environment_id], policy_ids=every_id)
-    else:
+    elif plan.condition_action == "update":
         # The condition selects exactly the file's policies, so one the file dropped stops scoring.
         environment_ids = sorted(set(condition.environment_ids) | {environment_id})
         client.conditions.update(condition.id, policy_ids=every_id, environment_ids=environment_ids, state="Active")
