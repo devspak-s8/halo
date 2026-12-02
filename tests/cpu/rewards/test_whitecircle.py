@@ -832,11 +832,14 @@ def test_create_policies_main_dry_run_yaml_and_errors(monkeypatch, tmp_path, cap
         create_policies_main()
 
     orig_client = wc.WhiteCircle
+    hosts: list[str] = []
 
     def bind_api(api: _PolicyApi):
         def make_client(**kwargs):
             kwargs.setdefault("http_client", api._http_client)
-            return orig_client(**kwargs)
+            client = orig_client(**kwargs)
+            hosts.append(client.base_url.host)
+            return client
 
         monkeypatch.setattr(wc, "WhiteCircle", make_client)
 
@@ -862,23 +865,30 @@ def test_create_policies_main_dry_run_yaml_and_errors(monkeypatch, tmp_path, cap
     assert "replace (remove + recreate) (1):\n  SQL injection" in out
     assert "drop (detach from condition) (1):\n  Dropped policy (p_old)" in out
 
-    # Real run with EU key prefix infers region: eu and prints policies: and checklist: blocks.
-    monkeypatch.setattr(sys, "argv", ["prog", "--environment-id", "env_b", "--policies", str(policy_file)])
+    # --region eu reaches the EU host and prints region: eu with the policies: and checklist: blocks.
+    monkeypatch.setattr(
+        sys, "argv", ["prog", "--environment-id", "env_b", "--policies", str(policy_file), "--region", "eu"]
+    )
     with _PolicyApi({"p_cmd": _policy("Command injection", "C")}, [_halo_condition("p_cmd")]) as api:
         bind_api(api)
         create_policies_main()
     yaml_out = capsys.readouterr().out
+    assert hosts[-1] == "eu.whitecircle.com"
     assert "rewards:" in yaml_out
     assert "    region: eu" in yaml_out
     assert "    policies: [" in yaml_out and "    checklist: [" in yaml_out
 
-    # US key prefix omits region:.
-    monkeypatch.setenv(whitecircle.API_KEY_VARIABLE, "wc-test-secret-key")
-    with _PolicyApi({"p_cmd": _policy("Command injection", "C")}, [_halo_condition("p_cmd")]) as api:
-        bind_api(api)
-        create_policies_main()
-    us_out = capsys.readouterr().out
-    assert "rewards:" in us_out and "region:" not in us_out
+    # Without --region the tool uses the term's default region whatever the key's prefix, so its block and the
+    # scorer agree; a wcus- key, the US prefix White Circle documents, is one the SDK cannot place by itself.
+    monkeypatch.setattr(sys, "argv", ["prog", "--environment-id", "env_b", "--policies", str(policy_file)])
+    for key in ("wcus-test-secret-key", "wceu-test-secret-key"):
+        monkeypatch.setenv(whitecircle.API_KEY_VARIABLE, key)
+        with _PolicyApi({"p_cmd": _policy("Command injection", "C")}, [_halo_condition("p_cmd")]) as api:
+            bind_api(api)
+            create_policies_main()
+        us_out = capsys.readouterr().out
+        assert hosts[-1] == "us.whitecircle.com"
+        assert "rewards:" in us_out and "region:" not in us_out
 
     # APIError exits with method and path.
     with (

@@ -147,16 +147,6 @@ def policy_specs(entry: list[dict] | dict) -> list[dict]:
     ]
 
 
-def _resolve_region(client: WhiteCircle, explicit_region: str | None) -> WhiteCircleRegion:
-    region = explicit_region or client.region
-    if region is not None:
-        return WhiteCircleRegion(region)
-    raise SystemExit(
-        f"cannot map client host {client.base_url.host!r} to a White Circle region "
-        f"({[r.value for r in WhiteCircleRegion]}); pass --region explicitly"
-    )
-
-
 def sync(
     client: WhiteCircle, environment_id: str, sets: dict[str, list[dict] | dict], *, dry_run: bool
 ) -> dict[str, list[str]] | SyncPlan:
@@ -239,12 +229,7 @@ def main() -> None:
         "(checklist, allowed_content, items of name, flagged_content, allowed_content)",
     )
     regions = [region.value for region in WhiteCircleRegion]
-    parser.add_argument(
-        "--region",
-        default=None,
-        choices=regions,
-        help="API region (default: inferred from WHITECIRCLE_REGION or the key prefix)",
-    )
+    parser.add_argument("--region", default=WhiteCircleRegion.US.value, choices=regions, help="API region")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -260,7 +245,6 @@ def main() -> None:
         sets = json.load(fh)
     try:
         with wc.WhiteCircle(api_key=key, region=args.region) as client:
-            region = _resolve_region(client, args.region)
             outcome = sync(client, args.environment_id, sets, dry_run=args.dry_run)
     except wc.APIError as e:
         raise SystemExit(f"{e.request.method} {e.request.url.path}: {e}") from None
@@ -282,8 +266,8 @@ def main() -> None:
     print("rewards:")
     for name, ids in outcome.items():
         print(f"  - source: whitecircle\n    name: {name}\n    environment_id: {args.environment_id}")
-        if region != WhiteCircleRegion.US:
-            print(f"    region: {region.value}")
+        if args.region != WhiteCircleRegion.US:
+            print(f"    region: {args.region}")
         field = "policies" if isinstance(sets[name], list) else "checklist"
         print(f"    {field}: [{', '.join(ids)}]")
 
