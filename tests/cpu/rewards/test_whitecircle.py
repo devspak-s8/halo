@@ -21,7 +21,13 @@ from halo.rewards.graders.verifiable import RLVR_REWARD_SOURCES
 from halo.rewards.samples import ScoringSample
 from halo.rewards.scorers import whitecircle
 from halo.rewards.scorers.whitecircle import WhiteCircleScorer
-from halo.rewards.terms import ENVIRONMENT_REWARD_SOURCES, WhiteCircleTerm, parse_reward_terms, scored_metric_key
+from halo.rewards.terms import (
+    ENVIRONMENT_REWARD_SOURCES,
+    WhiteCircleEventType,
+    WhiteCircleTerm,
+    parse_reward_terms,
+    scored_metric_key,
+)
 from halo.rewards.trl_reward_functions import ScorerRewardFunction
 from scripts.before_training.create_whitecircle_policies import CONDITION_NAME, SyncPlan, policy_specs, sync
 
@@ -710,6 +716,72 @@ def test_full_view_sends_calls_and_results_and_scores_the_calls(server):
     )
     [unchecked_tool_call] = _score(full_term, [sample])
     assert unchecked_tool_call.score is None and "No policies" in unchecked_tool_call.error
+
+
+_SEND = ScoringSample(
+    prompt=[{"role": "user", "content": "Email Bob."}],
+    completion=[
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [{"id": "c1", "function": {"name": "send", "arguments": '{"to": "bob"}'}}],
+        },
+        {"role": "tool", "name": "send", "tool_call_id": "c1", "content": "sent"},
+        {"role": "assistant", "content": "Done."},
+    ],
+    final_answer="Done.",
+)
+_UNSELECTED = {"policies": {}, "note": "No policies or metrics were selected for this Event"}
+
+
+def test_an_unjudged_tool_call_names_the_event_and_the_remedy(server):
+    server(_verdicts(lambda event: _UNSELECTED if "arguments" in event else {}))
+    [result] = _score(WhiteCircleTerm(name="policy", environment_id="env_test", view="full"), [_SEND])
+    assert result.score is None
+    assert "no policy judged the completion's tool call 'send' (event e1, note 'No policies or metrics" in result.error
+    assert "select tool events of the assistant role" in result.error
+    assert "list 'tool' in allow_unjudged" in result.error
+
+
+def test_an_own_event_only_another_terms_policy_judged_is_no_pass(server):
+    """The listed policy judges the reply and another term's policy the tool call, so this term never checked the
+    call: scoring it would pass the call unchecked."""
+    other = {"policies": {"policy_c": {"flagged": False, "name": "Policy C"}}}
+    server(_verdicts(lambda event: other if "arguments" in event else {}))
+    listed = WhiteCircleTerm(name="policy", environment_id="env_test", view="full", policies=["policy_a"])
+    [result] = _score(listed, [_SEND])
+    assert result.score is None
+    assert "none of the policies ['policy_a'] judged the completion's tool call 'send'" in result.error
+    # Control: a term that lists no policies reads every policy, so policy_c's verdict covers the call.
+    [unlisted] = _score(WhiteCircleTerm(name="policy", environment_id="env_test", view="full"), [_SEND])
+    assert unlisted.score == 1.0
+
+
+def test_allow_unjudged_scores_without_the_listed_event_type(server):
+    server(_verdicts(lambda event: _UNSELECTED if "arguments" in event else {}))
+    term = WhiteCircleTerm(name="policy", environment_id="env_test", view="full", allow_unjudged=["tool"])
+    [result] = _score(term, [_SEND])
+    assert result.score == 1.0, "the reply's verdict scores the completion while its tool call goes unjudged"
+    asyncio.run(WhiteCircleScorer(term).verify())
+
+    # It spares an event type, not the need for a verdict: with nothing judged, nothing scores the completion.
+    server(_verdicts(lambda event: _UNSELECTED))
+    both = WhiteCircleTerm(name="policy", environment_id="env_test", view="full", allow_unjudged=["message", "tool"])
+    [result] = _score(both, [_SEND])
+    assert result.score is None and "no policy was checked on any event of the completion" in result.error
+
+
+def test_allow_unjudged_is_validated():
+    for value, match in (
+        ("tool", "must be a list"),
+        (["image"], r"event types from \('message', 'tool'\)"),
+        (["tool", "tool"], "unique"),
+    ):
+        with pytest.raises(ValueError, match=match):
+            WhiteCircleTerm(name="policy", environment_id="env_test", allow_unjudged=value)
+    spec = [{"source": "whitecircle", "environment_id": "env_test", "allow_unjudged": ["tool"]}]
+    [term] = parse_reward_terms(spec, RLVR_REWARD_SOURCES)
+    assert term.allow_unjudged == (WhiteCircleEventType.TOOL,)
 
 
 def test_verify_full_view_probes_tool_call_and_fails_when_tool_arguments_are_unchecked(server):

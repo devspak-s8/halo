@@ -37,7 +37,8 @@ flagged verdict on the prompt or on a tool output does not lower the score. Poli
 `halo run create-whitecircle-policies` select `message` `content`, `message` `delta` and `tool` `arguments` across all
 roles. Halo sends each assistant tool call with the role `assistant`, so a policy judges its arguments when it selects
 `tool` `arguments` and lists no roles or lists `assistant`. When an assistant message or tool call of the completion
-comes back with no policy verdict, the completion gets no score ([Failures](#failures)).
+comes back with no verdict from a policy the term reads, the completion gets no score, unless the term lists that event
+type in `allow_unjudged` ([Failures](#failures)).
 
 | Term lists | Score | Flagged (`whitecircle/<name>/flagged`) |
 |---|---|---|
@@ -96,6 +97,7 @@ for a separate fault, so that one fault matches one item.
 | `request_timeout` | `30` s | Per-phase HTTP timeout (`connect`, `read`, `write`, `pool`) of one attempt; the cap across retries is under [Failures](#failures) |
 | `max_retries` | `4` | Number of retries of one request ([Failures](#failures)) |
 | `max_concurrency` | `8` | Maximum completions with a request in progress, per scorer (one scorer per rank or Ray actor) |
+| `allow_unjudged` | `[]` | Event types of the completion, `message` or `tool`, that no policy the term reads has to judge ([Failures](#failures)) |
 | `on_error` | `invalid` | Reward of a completion without a score ([Outages](README.md#outages)) |
 
 ## Failures
@@ -116,15 +118,21 @@ A completion gets no score when:
 
 - the retries are used up, or the API returns an error status;
 - an event of the completion has no verdict (a status other than `completed`, or no `flagged` field);
-- any assistant message or tool call of the completion comes back with no policy verdict. For an event that no
-  condition assigns a policy to, the API returns `completed` and not flagged, with a `note`; Halo includes the note in
-  the error;
+- an assistant message or tool call of the completion comes back with no verdict from a policy the term reads: its
+  listed policies or checklist items, or any policy when it lists none. For an event that no condition assigns a
+  policy to, the API returns `completed` and not flagged, with a `note`; Halo includes the note in the error. A term
+  that lists an event type in `allow_unjudged` skips this check for events of that type;
+- no policy judged any event of the completion;
 - the API returns no verdict on the completion for a listed policy or checklist item.
 
 Each failure logs a warning and `whitecircle/<name>/scored` 0, and `on_error` sets the reward. The launch probe sends
 a one-line conversation, so the launch fails on a wrong key, an unknown environment, an environment that assigns no
 policy to an assistant message, or a listed policy id that no condition assigns. Under `view: full` the probe's
-completion also calls a tool, so the launch fails as well when no policy judges an assistant tool call.
+completion also calls a tool, so the launch fails as well when no policy the term reads judges an assistant tool call
+and the term does not list `tool` in `allow_unjudged`.
+
+`allow_unjudged: [tool]` suits a term whose policies judge text alone and that sends tool calls only as context under
+`view: full`: it scores the completion on its messages.
 
 ## Metrics
 

@@ -88,6 +88,11 @@ def conversation_events(sample: ScoringSample, view: View) -> tuple[list[Event],
     return events, policy_ids
 
 
+def _policies_read(result: EventResult, listed: Sequence[str]) -> set[str]:
+    """The policies with a verdict on ``result`` that a term listing ``listed`` reads: every one when none is listed."""
+    return {policy for policy in result.policies or {} if not listed or policy in listed}
+
+
 class WhiteCircleScorer(Scorer):
     """One request per sample, so no completion is checked against another's conversation; a conversation over
     :data:`MAX_EVENTS_PER_REQUEST` events goes in consecutive requests under one ``external_session_id``. The key is
@@ -132,7 +137,8 @@ class WhiteCircleScorer(Scorer):
                         f"POST /api/events answered {e.status_code}: {e.message[:_ERROR_BODY_CHARS]}"
                     ) from None
                 results.update({result.event_id: result for result in batch.results})
-            return self._verdict([results.get(event_id) for event_id in policy_ids])
+            own = set(policy_ids)
+            return self._verdict([(event, results.get(event.event_id)) for event in events if event.event_id in own])
         except Exception as e:
             return ScoreResult(None, error=self._failed("check", e))
 
@@ -163,29 +169,46 @@ class WhiteCircleScorer(Scorer):
             )
         return self._client
 
-    def _verdict(self, results: Sequence[EventResult | None]) -> ScoreResult:
-        """Raises when any completion event the score reads has no verdict or no policy outcome, or a listed policy
-        was checked on none of them."""
+    def _verdict(self, own: Sequence[tuple[Event, EventResult | None]]) -> ScoreResult:
+        """Raises when an own event has no verdict, an own event of a type outside ``allow_unjudged`` has none from a
+        policy the term reads, no policy was checked on any own event, or a listed policy was checked on none."""
         term = self.term
+        listed = term.checklist or term.policies
         checked: list[EventResult] = []
-        for result in results:
+        for _, result in own:
             if result is None:
                 raise ValueError("the response carries no result for an event of the completion")
             if result.status != "completed" or result.flagged is None:
                 raise ValueError(f"no verdict (status {result.status!r}): {result.note}")
             checked.append(result)
-        uncovered = [result for result in checked if not result.policies]
-        if uncovered:
-            # The API answers an Event no Condition selected a Policy for as completed and unflagged.
-            note = next((result.note for result in uncovered if result.note), None)
-            raise ValueError(f"no policy was checked on an event of the completion: {note}")
+        # The API answers an Event no Condition selected a Policy for as completed and unflagged.
+        unjudged = [
+            (event, result)
+            for event, result in own
+            if event.type not in term.allow_unjudged and not _policies_read(result, listed)
+        ]
+        if unjudged:
+            event, result = next((pair for pair in unjudged if pair[1].note), unjudged[0])
+            what = f"tool call {event.name!r}" if event.type == "tool" else "assistant message"
+            readers, target = (
+                (f"none of the policies {list(listed)}", "those policies") if listed else ("no policy", "a policy")
+            )
+            raise ValueError(
+                f"{readers} judged the completion's {what} (event {event.event_id}, note {result.note!r}). Make "
+                f"{target} select {event.type} events of the assistant role in White Circle, or list "
+                f"{event.type!r} in allow_unjudged to score the completion without them."
+            )
         violated: dict[str, bool] = {}
         names: dict[str, str] = {}
         for result in checked:
             for policy, outcome in (result.policies or {}).items():
                 violated[policy] = violated.get(policy, False) or outcome.flagged
                 names[policy] = outcome.name
-        listed = term.checklist or term.policies
+        if not violated:
+            raise ValueError(
+                f"no policy was checked on any event of the completion (note {checked[0].note!r}): allow_unjudged "
+                f"spares the event types {[kind.value for kind in term.allow_unjudged]}, yet a score needs a verdict"
+            )
         if listed:
             unchecked = [policy for policy in listed if policy not in violated]
             if unchecked:

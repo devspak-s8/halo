@@ -77,6 +77,13 @@ class WhiteCircleRegion(StrEnum):
     EU = "eu"
 
 
+class WhiteCircleEventType(StrEnum):
+    """The API event types of a completion's own events: its text (``message``) and its tool calls (``tool``)."""
+
+    MESSAGE = "message"
+    TOOL = "tool"
+
+
 def component_key(name: str) -> str:
     return REWARD_COMPONENT_PREFIX + name
 
@@ -439,7 +446,8 @@ class WhiteCircleTerm(ScoredTerm):
     policy ids of its items) is one judgment instead: its confidence is the fraction of items hit, its score 1 minus
     that, and the completion counts as flagged at a confidence of :data:`CHECKLIST_FLAG_CONFIDENCE` or more. A term
     lists ``policies`` or a ``checklist``, not both. ``max_retries`` bounds the retries of a rate-limited (429),
-    unavailable (503) or never-sent request."""
+    unavailable (503) or never-sent request. ``allow_unjudged`` names the own event types that no policy the term reads
+    has to judge."""
 
     source: ClassVar[str] = "whitecircle"
     views: ClassVar[tuple[View, ...]] = (View.FINAL, View.FULL)
@@ -452,6 +460,7 @@ class WhiteCircleTerm(ScoredTerm):
     max_retries: int = 4
     request_timeout: float = 30.0
     max_concurrency: int = 8
+    allow_unjudged: tuple[WhiteCircleEventType, ...] = ()
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -472,6 +481,14 @@ class WhiteCircleTerm(ScoredTerm):
             raise ValueError(f"{owner}: list policies or a checklist, not both")
         _coerce_enum(self, "region", WhiteCircleRegion)
         require_int(owner, ge=0, max_retries=self.max_retries)
+        kinds = self.allow_unjudged
+        if isinstance(kinds, str | bytes) or not isinstance(kinds, Sequence):
+            raise ValueError(f"{owner}: allow_unjudged must be a list of event types, got {kinds!r}")
+        admitted = tuple(kind.value for kind in WhiteCircleEventType)
+        if any(kind not in admitted for kind in kinds):
+            raise ValueError(f"{owner}: allow_unjudged takes event types from {admitted}, got {list(kinds)}")
+        validate_unique_names(f"{owner}: allow_unjudged entry", list(kinds))
+        object.__setattr__(self, "allow_unjudged", tuple(WhiteCircleEventType(kind) for kind in kinds))
 
 
 def sources_of(*term_types: type[RewardTerm]) -> dict[str, type[RewardTerm]]:
