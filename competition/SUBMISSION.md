@@ -1,45 +1,58 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3-4B-Instruct-2507`
+- Category (optimization tracks): not applicable
+- Reference row (optimization tracks): not applicable
+- Best-use tracks: `modal`, `openrouter`, `white-circle` (planned; not yet used at skeleton stage)
+- Team lead: `@devspak-s8`
+- Branch of the public fork that holds the final code: `work`
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-train Qwen3-4B-Instruct-2507 with Halo to repair broken Python
+artifacts against sealed `unittest` suites. Each training row comes from the
+Zyntry Verdict courtroom loop: the broken artifact, the exact failing-test
+evidence, and a fix that passes the sealed suite. The model returns corrected
+files rather than a patch, so evaluation needs no patch tool and no network.
+The same command scores the base model and the adapter on held-out seeds, and
+reports pass rate with Wilson intervals. This is a skeleton: the generator,
+validator and harness run end to end; the model and numbers are pending.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+No measured numbers yet. `result.baseline` and `result.value` in the manifest
+are `null` until the base model and the adapter are scored with the same
+command on the held-out eval set, three seeds.
 
 ## How to reproduce
 
 ```bash
 # the one command from run.command in submission.yaml
+python -m zyntry.eval.score --cases zyntry/eval/cases --model hf \
+  --model-id Qwen/Qwen3-4B-Instruct-2507 --seeds 0 1 2
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The adapter is scored with the same command plus
+`--adapter-id <finetune.checkpoint>`. GPUs: one. GPU type and minutes: not yet
+measured, so `run.hardware` is empty and `run.minutes` is `null`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing yet. Halo (`whitecircle/halo`) is the training framework. The fixer
+data, generator and evaluation are ours.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Skeleton stage. One template family (HS256 token verification) is implemented.
+The model is not trained yet. No benchmark numbers exist. Generalization
+beyond Python `unittest` repair is untested. No speed or memory claims are
+made.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
+Not filled yet: the Competition Terms have not been read in full.
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: TBD

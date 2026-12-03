@@ -1,0 +1,31 @@
+{
+  "bugs": {
+    "accept_none_alg": "accepts a token whose header algorithm is not HS256",
+    "skip_expiry": "never checks the exp claim",
+    "skip_future_iat": "never rejects a token issued in the future",
+    "skip_signature": "never verifies the HMAC signature"
+  },
+  "cases": [
+    {
+      "bug": "skip_signature",
+      "id": "token_auth-skip_signature-1000",
+      "seed": 1000,
+      "sha256": "fcad40233d5b169b3ebccf28669738771ff58b5db84c91a2e86aca421136871a"
+    },
+    {
+      "bug": "accept_none_alg",
+      "id": "token_auth-accept_none_alg-1001",
+      "seed": 1001,
+      "sha256": "d91bb6b1239aa37cdec0d3f8fd833826b87280ab05141ea39b99a0fbb3bfd391"
+    },
+    {
+      "bug": "skip_signature",
+      "id": "token_auth-skip_signature-1002",
+      "seed": 1002,
+      "sha256": "43749888733db341c4f153d062a0fc01d6431e8b7fa84792f9ecbe7456c90781"
+    }
+  ],
+  "count": 3,
+  "family": "token_auth",
+  "seed": 1000
+}
