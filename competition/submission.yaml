@@ -74,7 +74,7 @@ result:
   value: null       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "greedy decoding, max 1536 new tokens, one file per case, held-out eval seeds 9000+"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "greedy decoding (deterministic), max 1536 new tokens, one file per case, held-out eval seeds 9000+; 3 repeats, interval over the 20 cases in one run"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k

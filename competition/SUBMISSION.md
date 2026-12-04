@@ -37,9 +37,11 @@ harness run end to end; the model and numbers are pending.
 
 No measured numbers yet. `result.baseline` and `result.value` in the manifest
 are `null` until the base model and the adapter are scored with the same
-command on the held-out eval set, three seeds. The mock harness passes 20/20
-sealed cases on the reference fixes and 0/20 on the broken artifacts; that
-checks the harness, not the model.
+command on the held-out eval set, three repeats. Greedy decoding is
+deterministic, so the reported interval is over the 20 cases in one run, not
+over the repeats. The mock harness passes 20/20 sealed cases on the reference
+fixes and 0/20 on the broken artifacts; that checks the harness, not the
+model.
 
 ## How to reproduce
 

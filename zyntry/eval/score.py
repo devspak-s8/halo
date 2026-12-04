@@ -77,6 +77,9 @@ class HFModel:
             case["prompt"], tokenize=False, add_generation_prompt=True
         )
         inputs = self.tokenizer(text, return_tensors="pt").to(self.model.device)
+        # Greedy decoding is deterministic; the seed is recorded for
+        # reproducibility. The three repeats are stability checks, not
+        # independent samples.
         torch.manual_seed(seed)
         with torch.no_grad():
             output = self.model.generate(
@@ -127,15 +130,19 @@ def run_model(model, cases: list[dict], seeds: list[int]) -> dict:
         )
     total_passed = sum(item["passed"] for item in per_seed)
     total_n = sum(item["n"] for item in per_seed)
-    low, high = wilson(total_passed, total_n)
+    # Greedy repeats produce the same cases, so the pooled interval would
+    # overstate precision. Report the interval over one run's cases.
+    primary = per_seed[0]
     return {
         "per_seed": per_seed,
+        "primary": primary,
         "pooled": {
             "passed": total_passed,
             "n": total_n,
             "pass_rate": total_passed / total_n if total_n else 0.0,
-            "wilson_low": low,
-            "wilson_high": high,
+            "wilson_low": primary["wilson_low"],
+            "wilson_high": primary["wilson_high"],
+            "note": "interval is over cases in one greedy run, not over deterministic repeats",
         },
     }
 

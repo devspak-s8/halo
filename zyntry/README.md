@@ -40,7 +40,9 @@ zyntry/
 - Sealed tests use Python stdlib `unittest`. The PQC tests import the
   `cryptography` package that already ships in the image; nothing is installed.
 - Every run finishes in a few minutes on one GPU.
-- Three seeds, report pass rate and Wilson interval.
+- Three repeats, report pass rate and the per-run Wilson interval over cases.
+  Greedy decoding is deterministic, so repeats are stability checks, not
+  independent samples.
 - The same command scores the base model and the adapter.
 
 ## Commands
