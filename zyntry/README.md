@@ -19,6 +19,7 @@ runs end to end. No benchmark numbers exist yet.
 ```
 zyntry/
   common.py              shared prompt format, file parser, Wilson interval
+  RESULTS.md             measured harness checks; model numbers pending
   data/
     generate.py          generator: buggy artifact + sealed tests + verified fix
     pqc.py               post-quantum migration cases (four sub-families)
