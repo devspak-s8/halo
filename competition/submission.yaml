@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: ["modal", "openrouter", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "A verifier-trained fixer: Qwen3-4B repaired against sealed tests"
+title: "A verifier-trained fixer: Qwen3-4B for Python repair and post-quantum migration"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-train Qwen/Qwen3-4B-Instruct-2507 with Halo to repair broken Python artifacts against sealed unittest suites. Each training row is a broken artifact, the exact failing-test evidence, and a fix that passes the suite. The eval holds out disjoint seeds, runs the same sealed tests on the base model and the adapter, and reports pass rate with Wilson intervals. Skeleton stage: the generator, validator and harness run end to end; the model, numbers and Hub artifacts are pending."
+description: "Post-train Qwen/Qwen3-4B-Instruct-2507 with Halo to repair broken Python artifacts and migrate legacy cryptography to post-quantum standards against sealed unittest suites. Each training row is a broken artifact, the exact failing-test evidence, and a fix that passes the suite. Two families are implemented: HS256 token-auth repair, and post-quantum migration of RSA, ECDSA, Ed25519 and X25519 code to ML-DSA-65 (FIPS 204) or ML-KEM-768 (FIPS 203) using the real cryptography 50.0.1 package already in the Halo image. The sealed tests check functional round-trip, tampered input, wrong key, algorithm confusion, legacy-signature or legacy-ciphertext rejection, the post-quantum key type, and that the old primitive is gone. The eval holds out disjoint seeds, runs the same sealed tests on the base model and the adapter, and reports pass rate with Wilson intervals. Skeleton stage: the generator, validator and harness run end to end; the model, numbers and Hub artifacts are pending."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,8 +54,8 @@ base_commit: "2e91de0e3aab1387d608845ecc3ec119c7924775"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --seeds 0 1 2"       # ONE command that reproduces your result
-  config: "zyntry/train/qwen3-4b-fixer-lora.yaml"        # path of the configuration it uses, if any
+  command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --max-new-tokens 1536 --seeds 0 1 2"       # ONE command that reproduces your result
+  config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
@@ -74,7 +74,7 @@ result:
   value: null       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "greedy decoding, max 1024 new tokens, one file per case, held-out eval seeds 9000+"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "greedy decoding, max 1536 new tokens, one file per case, held-out eval seeds 9000+"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -109,7 +109,7 @@ finetune:
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "zyntry/data/generate.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --max-new-tokens 1536 --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "zyntry/eval/cases"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -157,8 +157,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Skeleton: the data generator, row validator, mock eval and contamination check run end to end. The SFT run, checkpoint, Hub dataset, numbers and writeup are pending."           # free form: anything else the judges should know
-limitations: "Skeleton stage. One template family (HS256 token verification) is implemented; the model is not trained yet; no benchmark numbers exist; generalization beyond Python unittest repair is untested; no speed or memory claims are made."     # free form: where it does not help, what it costs, what you did not test
+notes: "Skeleton: the data generator, row validator, mock eval and contamination check run end to end across two families. The PQC family uses the real ML-DSA-65 and ML-KEM-768 APIs in cryptography 50.0.1, already in the Halo image. The SFT run, checkpoint, Hub dataset, numbers and writeup are pending."           # free form: anything else the judges should know
+limitations: "Skeleton stage. Two template families are implemented: HS256 token-auth repair and post-quantum migration (RSA, ECDSA, Ed25519, X25519 to ML-DSA-65 or ML-KEM-768). The model is not trained yet; no benchmark numbers exist; generalization beyond Python unittest repair and these migration patterns is untested; no speed or memory claims are made."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

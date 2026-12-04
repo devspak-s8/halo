@@ -12,8 +12,9 @@ A real base model and an optional PEFT adapter:
         --adapter-id <hf-repo> --seeds 0 1 2
 
 Everything here is stdlib except the optional torch/transformers import in
-the HF path, which the public Halo image already ships. The sealed tests are
-stdlib unittest, so the same command runs on the competition image with no
+the HF path and the ``cryptography`` package the PQC sealed tests import; the
+public Halo image already ships both. The sealed tests run on stdlib
+``unittest``, so the same command runs on the competition image with no
 installs and no API tokens.
 """
 
@@ -145,7 +146,7 @@ def main() -> None:
     parser.add_argument("--model", default="mock:reference")
     parser.add_argument("--model-id", default="Qwen/Qwen3-4B-Instruct-2507")
     parser.add_argument("--adapter-id", default="")
-    parser.add_argument("--max-new-tokens", type=int, default=1024)
+    parser.add_argument("--max-new-tokens", type=int, default=1536)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()

@@ -1,12 +1,18 @@
 # Zyntry Fixer
 
 Post-train `Qwen/Qwen3-4B-Instruct-2507` with Halo to repair Python artifacts
-against sealed tests. Training rows come from the Zyntry Verdict courtroom
-loop: a broken artifact, the exact failing-test evidence, and a fix that
-passes the sealed suite.
+and migrate legacy cryptography to post-quantum standards against sealed tests.
+Training rows come from the Zyntry Verdict courtroom loop: a broken artifact,
+the exact failing-test evidence, and a fix that passes the sealed suite.
 
-Track: `ft-hf`. Status: skeleton. One template family is implemented and the
-harness runs end to end. No benchmark numbers exist yet.
+Two families are implemented:
+
+- `token_auth`: repair an HS256 token verifier that skips a security check.
+- `pqc_migration`: migrate RSA, ECDSA, Ed25519 or X25519 code to ML-DSA-65 or
+  ML-KEM-768 using the real `cryptography` package already in the Halo image.
+
+Track: `ft-hf`. Status: skeleton. Both families are implemented and the harness
+runs end to end. No benchmark numbers exist yet.
 
 ## Layout
 
@@ -15,6 +21,7 @@ zyntry/
   common.py              shared prompt format, file parser, Wilson interval
   data/
     generate.py          generator: buggy artifact + sealed tests + verified fix
+    pqc.py               post-quantum migration cases (four sub-families)
     validate.py          row-shape check before training or upload
     samples/             small committed sample (not the training set)
   eval/
@@ -30,9 +37,8 @@ zyntry/
 
 - Evaluation runs from a clean checkout of the public competition image.
 - No installs, no API tokens, downloads only.
-- Sealed tests use Python stdlib `unittest`; the harness has no third-party
-  dependency except the optional `torch`/`transformers` import that the image
-  already ships for model inference.
+- Sealed tests use Python stdlib `unittest`. The PQC tests import the
+  `cryptography` package that already ships in the image; nothing is installed.
 - Every run finishes in a few minutes on one GPU.
 - Three seeds, report pass rate and Wilson interval.
 - The same command scores the base model and the adapter.
@@ -40,12 +46,16 @@ zyntry/
 ## Commands
 
 ```bash
-# generate a small sample (seeds 1000+ are training-side)
-python -m zyntry.data.generate --count 3 --seed 1000 \
+# generate a small sample with both families (seeds 1000+ are training-side)
+python -m zyntry.data.generate --family both --count 8 --seed 1000 \
   --out zyntry/data/samples --cases zyntry/data/samples/cases
 
-# generate held-out eval cases (seeds 9000+ are eval-side)
-python -m zyntry.data.generate --count 5 --seed 9000 \
+# generate held-out eval cases with both families (seeds 9000+ are eval-side)
+python -m zyntry.data.generate --family both --count 20 --seed 9000 \
+  --out zyntry/data/generated --cases zyntry/eval/cases
+
+# generate only one family
+python -m zyntry.data.generate --family pqc_migration --count 10 --seed 2000 \
   --out zyntry/data/generated --cases zyntry/eval/cases
 
 # validate rows
@@ -62,17 +72,17 @@ python -m zyntry.eval.contamination \
 # real model
 python -m zyntry.eval.score --cases zyntry/eval/cases \
   --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 \
-  --adapter-id <hub-id> --seeds 0 1 2
+  --adapter-id <hub-id> --max-new-tokens 1536 --seeds 0 1 2
 ```
 
 ## Split policy
 
-Training and eval seeds never overlap. The sample uses seeds 1000-1002; the
-committed eval sample uses seeds 9000-9004. Fresh-item judging generates new
+Training and eval seeds never overlap. The sample uses seeds 1000-1007; the
+committed eval sample uses seeds 9000-9019. Fresh-item judging generates new
 cases with a seed the judges choose:
 
 ```bash
-python -m zyntry.data.generate --count 10 --seed <judge-seed> \
+python -m zyntry.data.generate --family both --count 10 --seed <judge-seed> \
   --out /tmp/fresh --cases /tmp/fresh/cases
 ```
 
@@ -83,7 +93,7 @@ python -m zyntry.data.generate --count 10 --seed <judge-seed> \
 | `track` | `ft-hf` |
 | `extra.model` | `Qwen/Qwen3-4B-Instruct-2507` |
 | `finetune.recipe` | `zyntry/train/qwen3-4b-fixer-lora.yaml` |
-| `finetune.dataset_code` | `zyntry/data/generate.py` |
+| `finetune.dataset_code` | `zyntry/data/generate.py` (imports `zyntry/data/pqc.py`) |
 | `finetune.eval_command` | `python -m zyntry.eval.score ...` |
 | `finetune.eval_data` | `zyntry/eval/cases` plus the Hub eval set |
 

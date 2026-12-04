@@ -28,8 +28,10 @@ import random
 from pathlib import Path
 
 from zyntry.common import SYSTEM, USER_TEMPLATE, render_files, run_sealed_tests, truncate
+from zyntry.data import pqc
 
 FAMILY = "token_auth"
+FAMILIES = ("token_auth", pqc.FAMILY)
 MODULES = ("auth.py", "tokens.py", "session_auth.py", "token_auth.py")
 
 BUGS = {
@@ -156,9 +158,9 @@ def source_for(bug: str | None) -> str:
     return "".join(parts)
 
 
-def build_case(seed: int) -> dict:
+def build_token_auth_case(seed: int) -> dict:
     rng = random.Random(seed)
-    bug = rng.choice(sorted(BUGS))
+    bug = sorted(BUGS)[(seed // 2) % len(BUGS)]
     module = rng.choice(MODULES)
     stem = module[:-3]
     secret = "s_" + rng.getrandbits(64).to_bytes(8, "big").hex()
@@ -212,10 +214,24 @@ def build_case(seed: int) -> dict:
     }
 
 
+def build_case(seed: int, family: str) -> dict:
+    if family == pqc.FAMILY:
+        return pqc.build_case(seed)
+    if family == FAMILY:
+        return build_token_auth_case(seed)
+    raise SystemExit(f"unknown family: {family}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--seed", type=int, default=1000)
+    parser.add_argument(
+        "--family",
+        choices=(*FAMILIES, "both"),
+        default="both",
+        help="case family to generate; 'both' alternates token_auth and pqc_migration",
+    )
     parser.add_argument("--out", default="zyntry/data/generated")
     parser.add_argument("--cases", default="zyntry/eval/cases")
     args = parser.parse_args()
@@ -227,15 +243,22 @@ def main() -> None:
 
     rows = []
     manifest = {
-        "family": FAMILY,
+        "families": [],
         "count": args.count,
         "seed": args.seed,
         "bugs": BUGS,
+        "pqc_subfamilies": list(pqc.SUBFAMILIES),
         "cases": [],
     }
+    seen_families: set[str] = set()
     for index in range(args.count):
         seed = args.seed + index
-        case = build_case(seed)
+        if args.family == "both":
+            family = FAMILIES[index % len(FAMILIES)]
+        else:
+            family = args.family
+        case = build_case(seed, family)
+        seen_families.add(case["family"])
         rows.append(
             {
                 "id": case["id"],
@@ -256,12 +279,15 @@ def main() -> None:
         manifest["cases"].append(
             {
                 "id": case["id"],
+                "family": case["family"],
                 "bug": case["bug"],
                 "seed": seed,
                 "sha256": case["sha256"],
             }
         )
         print(f"generated {case['id']}")
+
+    manifest["families"] = sorted(seen_families)
 
     with (out / "train.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
         for row in rows:

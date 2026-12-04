@@ -5,6 +5,11 @@ Two artifacts per case:
 1. A training row in Halo's SFT format.
 2. A sealed eval case, held out from training.
 
+Two families share the format:
+
+- `token_auth`: repair a broken HS256 verifier.
+- `pqc_migration`: migrate legacy cryptography to ML-DSA-65 or ML-KEM-768.
+
 ## Training row
 
 Halo SFT reads one `prompt` column: a list of role/content messages. The last
@@ -27,8 +32,8 @@ Sample fields:
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | string | stable case id |
-| `family` | string | template family, e.g. `token_auth` |
-| `bug` | string | planted defect name |
+| `family` | string | `token_auth` or `pqc_migration` |
+| `bug` | string | planted defect or PQC sub-family |
 | `prompt` | list | Halo SFT conversation |
 
 ## Sealed eval case
@@ -54,13 +59,31 @@ so duplicates are detectable.
 
 ## Generation
 
-`python -m zyntry.data.generate` plants one of four test-detectable bugs in a
-small HS256 token verifier:
+`python -m zyntry.data.generate --family token_auth` plants one of four
+test-detectable bugs in a small HS256 token verifier:
 
 - `accept_none_alg`: accepts a header whose algorithm is not HS256.
 - `skip_signature`: never verifies the HMAC signature.
 - `skip_expiry`: never checks the `exp` claim.
 - `skip_future_iat`: never rejects a token issued in the future.
+
+`python -m zyntry.data.generate --family pqc_migration` builds a small Python
+service that signs, encrypts or stores keys with a legacy primitive. The model
+must migrate it to a NIST post-quantum primitive using the real
+`cryptography` 50.0.1 APIs already in the Halo image.
+
+| Sub-family | Legacy input | Post-quantum target |
+| --- | --- | --- |
+| `pqc_verdict_signing` | RSA-PSS, ECDSA-P256 or Ed25519 | ML-DSA-65 |
+| `pqc_token_signing` | RS256, ES256 or EdDSA | ML-DSA-65 |
+| `pqc_hybrid_encryption` | RSA-OAEP or X25519 + HKDF + AES-GCM | ML-KEM-768 + AES-GCM |
+| `pqc_key_files` | RSA, EC or Ed25519 PEM | ML-DSA-65 PEM |
+
+The sealed tests check functional round-trip, tampered input rejection, wrong
+key rejection, algorithm confusion, rejection of a legacy signature or
+ciphertext, the post-quantum key type, and that the old primitive is gone.
+This is migration, not inventing cryptography: the target is FIPS 203
+(ML-KEM-768) or FIPS 204 (ML-DSA-65).
 
 The generator runs the sealed tests against both the broken and the fixed
 source. It refuses to emit a case unless the broken source fails and the

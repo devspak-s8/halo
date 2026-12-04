@@ -11,7 +11,8 @@ from pathlib import Path
 
 SYSTEM = (
     "You are the Proponent in an AI courtroom. An artifact has failed a sealed "
-    "test. Repair the artifact so the sealed test passes without weakening it.\n\n"
+    "test. Repair or migrate the artifact so the sealed test passes without "
+    "weakening it.\n\n"
     "Rules:\n"
     "- Return the corrected file(s) only, each as: ### FILE: <path> followed by one fenced code block.\n"
     "- Do not edit tests. Do not add prose, explanations, or commentary.\n"

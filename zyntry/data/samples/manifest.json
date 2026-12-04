@@ -7,25 +7,72 @@
   },
   "cases": [
     {
-      "bug": "skip_signature",
-      "id": "token_auth-skip_signature-1000",
-      "seed": 1000,
-      "sha256": "fcad40233d5b169b3ebccf28669738771ff58b5db84c91a2e86aca421136871a"
-    },
-    {
       "bug": "accept_none_alg",
-      "id": "token_auth-accept_none_alg-1001",
+      "family": "token_auth",
+      "id": "token_auth-accept_none_alg-1000",
+      "seed": 1000,
+      "sha256": "9ab4068e1e99663b14c061f2387d1ff61b91ccb3aebb2a66f98a3558ce0ff36c"
+    },
+    {
+      "bug": "pqc_verdict_signing",
+      "family": "pqc_migration",
+      "id": "pqc_verdict_signing-1001",
       "seed": 1001,
-      "sha256": "d91bb6b1239aa37cdec0d3f8fd833826b87280ab05141ea39b99a0fbb3bfd391"
+      "sha256": "7b0fdb5669ffb90035cfab4b45f9d2e7baa56db5682cc91fa8f9ca6fb99f9c6d"
+    },
+    {
+      "bug": "skip_expiry",
+      "family": "token_auth",
+      "id": "token_auth-skip_expiry-1002",
+      "seed": 1002,
+      "sha256": "fe76019f6bdc8be4a16a529ce0097941bcf00f7524d5dffb777fcf87dd8b6f43"
+    },
+    {
+      "bug": "pqc_token_signing",
+      "family": "pqc_migration",
+      "id": "pqc_token_signing-1003",
+      "seed": 1003,
+      "sha256": "a9df0f483f19238b7aa20bc852d32590200bf077ada616b1398029bd9f2ee7c7"
+    },
+    {
+      "bug": "skip_future_iat",
+      "family": "token_auth",
+      "id": "token_auth-skip_future_iat-1004",
+      "seed": 1004,
+      "sha256": "a7f8ed4fdc100fe9b712bb9266ccae17128446bbfed53ad0ffd110e9a3e92262"
+    },
+    {
+      "bug": "pqc_hybrid_encryption",
+      "family": "pqc_migration",
+      "id": "pqc_hybrid_encryption-1005",
+      "seed": 1005,
+      "sha256": "add7d28d465c8b3106def2378c285dfcd2cb4f867ca6c1713148be0e8f3d134d"
     },
     {
       "bug": "skip_signature",
-      "id": "token_auth-skip_signature-1002",
-      "seed": 1002,
-      "sha256": "43749888733db341c4f153d062a0fc01d6431e8b7fa84792f9ecbe7456c90781"
+      "family": "token_auth",
+      "id": "token_auth-skip_signature-1006",
+      "seed": 1006,
+      "sha256": "518006fa627cc5eaa58d5e1273deb29636e3f5759fb92c3f1a17444afd72faa1"
+    },
+    {
+      "bug": "pqc_key_files",
+      "family": "pqc_migration",
+      "id": "pqc_key_files-1007",
+      "seed": 1007,
+      "sha256": "d4f19e35c927370b48a1cf3f45ad00163c5a7b18f8f59c2ea1f1f6e506a8bf34"
     }
   ],
-  "count": 3,
-  "family": "token_auth",
+  "count": 8,
+  "families": [
+    "pqc_migration",
+    "token_auth"
+  ],
+  "pqc_subfamilies": [
+    "pqc_verdict_signing",
+    "pqc_token_signing",
+    "pqc_hybrid_encryption",
+    "pqc_key_files"
+  ],
   "seed": 1000
 }
