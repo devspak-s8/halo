@@ -1,0 +1,462 @@
+{
+  "adapter_id": "/mnt/halo/checkpoints/qwen3-4b-fixer/checkpoint-60",
+  "cases_dir": "zyntry/eval/fresh_cases",
+  "model": "hf",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_cases": 20,
+  "per_seed": [
+    {
+      "cases": [
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10005",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10013",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10007",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10015",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10011",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10019",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10001",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10009",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10017",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10016",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10002",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10010",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10018",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 1.0,
+      "passed": 20,
+      "seed": 0,
+      "wilson_high": 0.9999999999999998,
+      "wilson_low": 0.8388698745050667
+    },
+    {
+      "cases": [
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10005",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10013",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10007",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10015",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10011",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10019",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10001",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10009",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10017",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10016",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10002",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10010",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10018",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 1.0,
+      "passed": 20,
+      "seed": 1,
+      "wilson_high": 0.9999999999999998,
+      "wilson_low": 0.8388698745050667
+    },
+    {
+      "cases": [
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10005",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_hybrid_encryption-10013",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10007",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_key_files-10015",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10011",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-10019",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10001",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10009",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_verdict_signing-10017",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-10016",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10002",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10010",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_expiry-10018",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-10012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-10014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 1.0,
+      "passed": 20,
+      "seed": 2,
+      "wilson_high": 0.9999999999999998,
+      "wilson_low": 0.8388698745050667
+    }
+  ],
+  "pooled": {
+    "n": 60,
+    "note": "interval is over cases in one greedy run, not over deterministic repeats",
+    "pass_rate": 1.0,
+    "passed": 60,
+    "wilson_high": 0.9999999999999998,
+    "wilson_low": 0.8388698745050667
+  },
+  "primary": {
+    "cases": [
+      {
+        "detail": null,
+        "id": "pqc_hybrid_encryption-10005",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_hybrid_encryption-10013",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_key_files-10007",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_key_files-10015",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_token_signing-10003",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_token_signing-10011",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_token_signing-10019",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_verdict_signing-10001",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_verdict_signing-10009",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_verdict_signing-10017",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-10000",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-10008",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-10016",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_expiry-10002",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_expiry-10010",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_expiry-10018",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_future_iat-10004",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_future_iat-10012",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_signature-10006",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_signature-10014",
+        "passed": true
+      }
+    ],
+    "n": 20,
+    "pass_rate": 1.0,
+    "passed": 20,
+    "seed": 0,
+    "wilson_high": 0.9999999999999998,
+    "wilson_low": 0.8388698745050667
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}

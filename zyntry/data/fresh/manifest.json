@@ -1,0 +1,162 @@
+{
+  "bugs": {
+    "accept_none_alg": "accepts a token whose header algorithm is not HS256",
+    "skip_expiry": "never checks the exp claim",
+    "skip_future_iat": "never rejects a token issued in the future",
+    "skip_signature": "never verifies the HMAC signature"
+  },
+  "cases": [
+    {
+      "bug": "accept_none_alg",
+      "family": "token_auth",
+      "id": "token_auth-accept_none_alg-10000",
+      "seed": 10000,
+      "sha256": "2b9b660bff820bfb53ef66ad4e264639f332603f24ed224b7e84cddd85932330"
+    },
+    {
+      "bug": "pqc_verdict_signing",
+      "family": "pqc_migration",
+      "id": "pqc_verdict_signing-10001",
+      "seed": 10001,
+      "sha256": "07ad1fe35631f32bbdbc324b4fdb7c3d8f007c5b2c0d0cd9240a79159f0de344"
+    },
+    {
+      "bug": "skip_expiry",
+      "family": "token_auth",
+      "id": "token_auth-skip_expiry-10002",
+      "seed": 10002,
+      "sha256": "5567f14a1a3a531501a5211809ad4afa5998f349f98ecbcc377a5f291199a8bc"
+    },
+    {
+      "bug": "pqc_token_signing",
+      "family": "pqc_migration",
+      "id": "pqc_token_signing-10003",
+      "seed": 10003,
+      "sha256": "03c976d7609e7cee73c67dffbb3b130ad09a01e463650fad89204512818b1760"
+    },
+    {
+      "bug": "skip_future_iat",
+      "family": "token_auth",
+      "id": "token_auth-skip_future_iat-10004",
+      "seed": 10004,
+      "sha256": "37ba6e7805a18024fe0264cdba479657049ae75f47cd802bd9a952be63f611eb"
+    },
+    {
+      "bug": "pqc_hybrid_encryption",
+      "family": "pqc_migration",
+      "id": "pqc_hybrid_encryption-10005",
+      "seed": 10005,
+      "sha256": "9b1282d7746596ed0e606afad950883aef20acd2d99872d8a5e7ec47c6459c0d"
+    },
+    {
+      "bug": "skip_signature",
+      "family": "token_auth",
+      "id": "token_auth-skip_signature-10006",
+      "seed": 10006,
+      "sha256": "c68a39423a897dfc55965c0eafb75364585f6163d312c207b9b5f5d4ea8177f1"
+    },
+    {
+      "bug": "pqc_key_files",
+      "family": "pqc_migration",
+      "id": "pqc_key_files-10007",
+      "seed": 10007,
+      "sha256": "402b385169a2f1bbb3b271c357e055f4f25b111a1499fc6666281cd44c4c2d5e"
+    },
+    {
+      "bug": "accept_none_alg",
+      "family": "token_auth",
+      "id": "token_auth-accept_none_alg-10008",
+      "seed": 10008,
+      "sha256": "51bf53bcd62908f4c6a4b7e048cd78407470831230c7b19c9acad0b7bed16283"
+    },
+    {
+      "bug": "pqc_verdict_signing",
+      "family": "pqc_migration",
+      "id": "pqc_verdict_signing-10009",
+      "seed": 10009,
+      "sha256": "21512c51856cec72ea55151013f3eac32805a671a7d39041a62c5e247037ce55"
+    },
+    {
+      "bug": "skip_expiry",
+      "family": "token_auth",
+      "id": "token_auth-skip_expiry-10010",
+      "seed": 10010,
+      "sha256": "e73c318c1ed9bd31b229edc020c8ba8a159b331ad35cca3c675ab2e37d828ab8"
+    },
+    {
+      "bug": "pqc_token_signing",
+      "family": "pqc_migration",
+      "id": "pqc_token_signing-10011",
+      "seed": 10011,
+      "sha256": "2735a028475501156dd53b05f73201e285fc000d7ca7f589e8b8c5e935d7d25d"
+    },
+    {
+      "bug": "skip_future_iat",
+      "family": "token_auth",
+      "id": "token_auth-skip_future_iat-10012",
+      "seed": 10012,
+      "sha256": "b612012524d5451d62682acffa0d2238ab5cfe4c71b9c70b3336f6a624e48daa"
+    },
+    {
+      "bug": "pqc_hybrid_encryption",
+      "family": "pqc_migration",
+      "id": "pqc_hybrid_encryption-10013",
+      "seed": 10013,
+      "sha256": "5ee6883c1ced2d433c31c7df99dcebfb56bc97e33c2ff3206725182ffc32dcdc"
+    },
+    {
+      "bug": "skip_signature",
+      "family": "token_auth",
+      "id": "token_auth-skip_signature-10014",
+      "seed": 10014,
+      "sha256": "1b3bcefa556785b765b16474a50ede8e31ca6b9ecb0b6bca6064bcdc0ac224ab"
+    },
+    {
+      "bug": "pqc_key_files",
+      "family": "pqc_migration",
+      "id": "pqc_key_files-10015",
+      "seed": 10015,
+      "sha256": "274ed84cd03c4504fb1054f83c8932325154270bb23d0ec53c32d74e2c99b096"
+    },
+    {
+      "bug": "accept_none_alg",
+      "family": "token_auth",
+      "id": "token_auth-accept_none_alg-10016",
+      "seed": 10016,
+      "sha256": "8de6175886129b912ca43587bf3f2f5b93f2cdc939c19f1b6e9c6a1ab64397d5"
+    },
+    {
+      "bug": "pqc_verdict_signing",
+      "family": "pqc_migration",
+      "id": "pqc_verdict_signing-10017",
+      "seed": 10017,
+      "sha256": "b6f761328c1fb58419d2a839cfbf190056fd10284c7c20420ac31c572511301c"
+    },
+    {
+      "bug": "skip_expiry",
+      "family": "token_auth",
+      "id": "token_auth-skip_expiry-10018",
+      "seed": 10018,
+      "sha256": "b0ce72af1d09b777eba82216549dfe2bbf1b8a7860a09e27d9f67c9bc0b43676"
+    },
+    {
+      "bug": "pqc_token_signing",
+      "family": "pqc_migration",
+      "id": "pqc_token_signing-10019",
+      "seed": 10019,
+      "sha256": "c5ad8bde1428e214845c942c895495cac37e91ec92bf9b48f4cef0ff53d6174c"
+    }
+  ],
+  "count": 20,
+  "families": [
+    "pqc_migration",
+    "token_auth"
+  ],
+  "pqc_subfamilies": [
+    "pqc_verdict_signing",
+    "pqc_token_signing",
+    "pqc_hybrid_encryption",
+    "pqc_key_files"
+  ],
+  "seed": 10000
+}

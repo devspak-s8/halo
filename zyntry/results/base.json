@@ -1,0 +1,462 @@
+{
+  "adapter_id": null,
+  "cases_dir": "zyntry/eval/cases",
+  "model": "hf",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_cases": 20,
+  "per_seed": [
+    {
+      "cases": [
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpsn48a7po/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpsn48a7po/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9005",
+          "passed": false
+        },
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpnli4hevp/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpnli4hevp/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9013",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.102s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9007",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.034s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9015",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9011",
+          "passed": true
+        },
+        {
+          "detail": " signature_b64 = token.split(\".\")\\n        header = json.loads(_b64d(header_b64))\\n        if header.get(\"alg\") != ALGORITHM:\\n            return None\\n        signing_input = f\"{header_b64}.{payload_b64}\".encode()\\n        raw_signature = _b64d(signature_b64)\\n        if len(raw_signature) != 64:\\n            return None\\n        r = int.from_bytes(raw_signature[:32], \"big\")\\n        s = int.from_bytes(raw_signature[32:], \"big\")\\n        public_key.verify(\\n            encode_dss_signature(r, s),\\n            signing_input,\\n            ec.ECDSA(hashes.SHA256()),\\n        )\\n        return json.loads(_b64d(payload_b64))\\n    except Exception:\\n        return None\\n'\n\n----------------------------------------------------------------------\nRan 8 tests in 0.047s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_token_signing-9019",
+          "passed": false
+        },
+        {
+          "detail": "t_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9w9o7loa/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9w9o7loa/verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9001",
+          "passed": false
+        },
+        {
+          "detail": "path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplb44sm0n/test_sealed.py\", line 5, in <module>\n    from rulings import ALGORITHM, generate_keypair, sign, verify\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplb44sm0n/rulings.py\", line 1, in <module>\n    from cryptography.hazmat.primitives import mldsa\nImportError: cannot import name 'mldsa' from 'cryptography.hazmat.primitives' (/usr/local/lib/python3.12/dist-packages/cryptography/hazmat/primitives/__init__.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)",
+          "id": "pqc_verdict_signing-9009",
+          "passed": false
+        },
+        {
+          "detail": "ed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpk3u_w05m/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpk3u_w05m/agent_verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9017",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9016",
+          "passed": true
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpbgj_zb0w/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9002",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplz7d0jds/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9010",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpjgsiklr5/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9018",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 0.45,
+      "passed": 9,
+      "seed": 0,
+      "wilson_high": 0.6579179916924003,
+      "wilson_low": 0.25819502085709295
+    },
+    {
+      "cases": [
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmprv_en6iu/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmprv_en6iu/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9005",
+          "passed": false
+        },
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmps9288hg6/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmps9288hg6/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9013",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.077s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9007",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.075s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9015",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9011",
+          "passed": true
+        },
+        {
+          "detail": " signature_b64 = token.split(\".\")\\n        header = json.loads(_b64d(header_b64))\\n        if header.get(\"alg\") != ALGORITHM:\\n            return None\\n        signing_input = f\"{header_b64}.{payload_b64}\".encode()\\n        raw_signature = _b64d(signature_b64)\\n        if len(raw_signature) != 64:\\n            return None\\n        r = int.from_bytes(raw_signature[:32], \"big\")\\n        s = int.from_bytes(raw_signature[32:], \"big\")\\n        public_key.verify(\\n            encode_dss_signature(r, s),\\n            signing_input,\\n            ec.ECDSA(hashes.SHA256()),\\n        )\\n        return json.loads(_b64d(payload_b64))\\n    except Exception:\\n        return None\\n'\n\n----------------------------------------------------------------------\nRan 8 tests in 0.061s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_token_signing-9019",
+          "passed": false
+        },
+        {
+          "detail": "t_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpm7bh007n/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpm7bh007n/verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9001",
+          "passed": false
+        },
+        {
+          "detail": "path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpajo7juli/test_sealed.py\", line 5, in <module>\n    from rulings import ALGORITHM, generate_keypair, sign, verify\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpajo7juli/rulings.py\", line 1, in <module>\n    from cryptography.hazmat.primitives import mldsa\nImportError: cannot import name 'mldsa' from 'cryptography.hazmat.primitives' (/usr/local/lib/python3.12/dist-packages/cryptography/hazmat/primitives/__init__.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)",
+          "id": "pqc_verdict_signing-9009",
+          "passed": false
+        },
+        {
+          "detail": "ed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmppe9_ul3z/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmppe9_ul3z/agent_verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9017",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9016",
+          "passed": true
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp3vtwl6y3/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9002",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplrdh9arw/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9010",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpggkkytl4/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9018",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 0.45,
+      "passed": 9,
+      "seed": 1,
+      "wilson_high": 0.6579179916924003,
+      "wilson_low": 0.25819502085709295
+    },
+    {
+      "cases": [
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpppk91thn/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpppk91thn/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9005",
+          "passed": false
+        },
+        {
+          "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmps_2ihaxv/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmps_2ihaxv/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_hybrid_encryption-9013",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.026s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9007",
+          "passed": false
+        },
+        {
+          "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.067s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_key_files-9015",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "pqc_token_signing-9011",
+          "passed": true
+        },
+        {
+          "detail": " signature_b64 = token.split(\".\")\\n        header = json.loads(_b64d(header_b64))\\n        if header.get(\"alg\") != ALGORITHM:\\n            return None\\n        signing_input = f\"{header_b64}.{payload_b64}\".encode()\\n        raw_signature = _b64d(signature_b64)\\n        if len(raw_signature) != 64:\\n            return None\\n        r = int.from_bytes(raw_signature[:32], \"big\")\\n        s = int.from_bytes(raw_signature[32:], \"big\")\\n        public_key.verify(\\n            encode_dss_signature(r, s),\\n            signing_input,\\n            ec.ECDSA(hashes.SHA256()),\\n        )\\n        return json.loads(_b64d(payload_b64))\\n    except Exception:\\n        return None\\n'\n\n----------------------------------------------------------------------\nRan 8 tests in 0.070s\n\nFAILED (failures=1, errors=4)",
+          "id": "pqc_token_signing-9019",
+          "passed": false
+        },
+        {
+          "detail": "t_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmphntfypuf/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmphntfypuf/verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9001",
+          "passed": false
+        },
+        {
+          "detail": "path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp51dakn3i/test_sealed.py\", line 5, in <module>\n    from rulings import ALGORITHM, generate_keypair, sign, verify\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp51dakn3i/rulings.py\", line 1, in <module>\n    from cryptography.hazmat.primitives import mldsa\nImportError: cannot import name 'mldsa' from 'cryptography.hazmat.primitives' (/usr/local/lib/python3.12/dist-packages/cryptography/hazmat/primitives/__init__.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)",
+          "id": "pqc_verdict_signing-9009",
+          "passed": false
+        },
+        {
+          "detail": "ed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9g100333/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9g100333/agent_verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "id": "pqc_verdict_signing-9017",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9008",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-accept_none_alg-9016",
+          "passed": true
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpfq7lvuc0/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9002",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmppw_flsgo/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9010",
+          "passed": false
+        },
+        {
+          "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp3n_gl_mh/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+          "id": "token_auth-skip_expiry-9018",
+          "passed": false
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_future_iat-9012",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "token_auth-skip_signature-9014",
+          "passed": true
+        }
+      ],
+      "n": 20,
+      "pass_rate": 0.45,
+      "passed": 9,
+      "seed": 2,
+      "wilson_high": 0.6579179916924003,
+      "wilson_low": 0.25819502085709295
+    }
+  ],
+  "pooled": {
+    "n": 60,
+    "note": "interval is over cases in one greedy run, not over deterministic repeats",
+    "pass_rate": 0.45,
+    "passed": 27,
+    "wilson_high": 0.6579179916924003,
+    "wilson_low": 0.25819502085709295
+  },
+  "primary": {
+    "cases": [
+      {
+        "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpsn48a7po/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpsn48a7po/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+        "id": "pqc_hybrid_encryption-9005",
+        "passed": false
+      },
+      {
+        "detail": "g_key (test_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpnli4hevp/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpnli4hevp/envelopes.py\", line 8, in generate_keypair\n    private_key = mlkem.generate_private_key()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mlkem' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+        "id": "pqc_hybrid_encryption-9013",
+        "passed": false
+      },
+      {
+        "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.102s\n\nFAILED (failures=1, errors=4)",
+        "id": "pqc_key_files-9007",
+        "passed": false
+      },
+      {
+        "detail": "\\n\\n\\ndef save(private_key, public_key, private_path, public_path):\\n    private_path.write_bytes(\\n        private_key.private_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PrivateFormat.PKCS8,\\n            serialization.NoEncryption(),\\n        )\\n    )\\n    public_path.write_bytes(\\n        public_key.public_bytes(\\n            serialization.Encoding.PEM,\\n            serialization.PublicFormat.SubjectPublicKeyInfo,\\n        )\\n    )\\n\\n\\ndef load_private(path):\\n    return serialization.load_pem_private_key(path.read_bytes(), password=None)\\n\\n\\ndef load_public(path):\\n    return serialization.load_pem_public_key(path.read_bytes())\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.034s\n\nFAILED (failures=1, errors=4)",
+        "id": "pqc_key_files-9015",
+        "passed": false
+      },
+      {
+        "detail": null,
+        "id": "pqc_token_signing-9003",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "pqc_token_signing-9011",
+        "passed": true
+      },
+      {
+        "detail": " signature_b64 = token.split(\".\")\\n        header = json.loads(_b64d(header_b64))\\n        if header.get(\"alg\") != ALGORITHM:\\n            return None\\n        signing_input = f\"{header_b64}.{payload_b64}\".encode()\\n        raw_signature = _b64d(signature_b64)\\n        if len(raw_signature) != 64:\\n            return None\\n        r = int.from_bytes(raw_signature[:32], \"big\")\\n        s = int.from_bytes(raw_signature[32:], \"big\")\\n        public_key.verify(\\n            encode_dss_signature(r, s),\\n            signing_input,\\n            ec.ECDSA(hashes.SHA256()),\\n        )\\n        return json.loads(_b64d(payload_b64))\\n    except Exception:\\n        return None\\n'\n\n----------------------------------------------------------------------\nRan 8 tests in 0.047s\n\nFAILED (failures=1, errors=4)",
+        "id": "pqc_token_signing-9019",
+        "passed": false
+      },
+      {
+        "detail": "t_sealed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9w9o7loa/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmp9w9o7loa/verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+        "id": "pqc_verdict_signing-9001",
+        "passed": false
+      },
+      {
+        "detail": "path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplb44sm0n/test_sealed.py\", line 5, in <module>\n    from rulings import ALGORITHM, generate_keypair, sign, verify\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplb44sm0n/rulings.py\", line 1, in <module>\n    from cryptography.hazmat.primitives import mldsa\nImportError: cannot import name 'mldsa' from 'cryptography.hazmat.primitives' (/usr/local/lib/python3.12/dist-packages/cryptography/hazmat/primitives/__init__.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)",
+        "id": "pqc_verdict_signing-9009",
+        "passed": false
+      },
+      {
+        "detail": "ed.SealedTests.test_wrong_key)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpk3u_w05m/test_sealed.py\", line 12, in setUp\n    self.private_key, self.public_key = generate_keypair()\n                                        ^^^^^^^^^^^^^^^^^^\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpk3u_w05m/agent_verdicts.py\", line 8, in generate_keypair\n    private_key = mldsa.generate_private_key(key_size=65)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'cryptography.hazmat.primitives.asymmetric.mldsa' has no attribute 'generate_private_key'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nFAILED (errors=7)",
+        "id": "pqc_verdict_signing-9017",
+        "passed": false
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-9000",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-9008",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-accept_none_alg-9016",
+        "passed": true
+      },
+      {
+        "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpbgj_zb0w/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+        "id": "token_auth-skip_expiry-9002",
+        "passed": false
+      },
+      {
+        "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmplz7d0jds/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+        "id": "token_auth-skip_expiry-9010",
+        "passed": false
+      },
+      {
+        "detail": "non_hs256_algorithm (test_sealed.SealedTests.test_rejects_non_hs256_algorithm) ... ok\ntest_tampered_signature (test_sealed.SealedTests.test_tampered_signature) ... ok\ntest_valid_token (test_sealed.SealedTests.test_valid_token) ... ok\n\n======================================================================\nFAIL: test_expired_token (test_sealed.SealedTests.test_expired_token)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/__modal/volumes/vo-xSIJMY0voEagGkyea9tDdP/tmp/tmpjgsiklr5/test_sealed.py\", line 38, in test_expired_token\n    self.assertFalse(verify_token(token, SECRET, NOW))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1)",
+        "id": "token_auth-skip_expiry-9018",
+        "passed": false
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_future_iat-9004",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_future_iat-9012",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_signature-9006",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "token_auth-skip_signature-9014",
+        "passed": true
+      }
+    ],
+    "n": 20,
+    "pass_rate": 0.45,
+    "passed": 9,
+    "seed": 0,
+    "wilson_high": 0.6579179916924003,
+    "wilson_low": 0.25819502085709295
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}
