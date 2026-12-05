@@ -55,6 +55,10 @@ image = (
         str(REPO_ROOT / "zyntry/eval/cases"),
         "/workspace/zyntry/eval/cases",
     )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/fresh_cases"),
+        "/workspace/zyntry/eval/fresh_cases",
+    )
 )
 
 app = modal.App(APP_NAME, image=image)
@@ -67,7 +71,13 @@ volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True, version=2)
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=3600,
 )
-def evaluate(adapter: str = "", seeds: str = "0 1 2", max_new_tokens: int = 1536) -> str:
+def evaluate(
+    adapter: str = "",
+    seeds: str = "0 1 2",
+    max_new_tokens: int = 1536,
+    cases: str = "zyntry/eval/cases",
+    tag: str = "",
+) -> str:
     import os
     import subprocess
 
@@ -78,7 +88,7 @@ def evaluate(adapter: str = "", seeds: str = "0 1 2", max_new_tokens: int = 1536
         "-m",
         "zyntry.eval.score",
         "--cases",
-        "zyntry/eval/cases",
+        cases,
         "--model",
         "hf",
         "--model-id",
@@ -98,7 +108,7 @@ def evaluate(adapter: str = "", seeds: str = "0 1 2", max_new_tokens: int = 1536
     if result.returncode != 0:
         raise RuntimeError(f"score failed with exit code {result.returncode}")
 
-    name = "adapter" if adapter else "base"
+    name = tag or ("adapter" if adapter else "base")
     out_path = f"/mnt/halo/results/{name}.json"
     with open(out_path, "w", encoding="utf-8") as handle:
         handle.write(result.stdout)
@@ -107,5 +117,13 @@ def evaluate(adapter: str = "", seeds: str = "0 1 2", max_new_tokens: int = 1536
 
 
 @app.local_entrypoint()
-def main(adapter: str = "", seeds: str = "0 1 2") -> None:
-    print("REPORT", evaluate.remote(adapter=adapter, seeds=seeds))
+def main(
+    adapter: str = "",
+    seeds: str = "0 1 2",
+    cases: str = "zyntry/eval/cases",
+    tag: str = "",
+) -> None:
+    print(
+        "REPORT",
+        evaluate.remote(adapter=adapter, seeds=seeds, cases=cases, tag=tag),
+    )

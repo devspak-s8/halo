@@ -6,7 +6,7 @@
 - Model: `Qwen/Qwen3-4B-Instruct-2507`
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: `modal`, `openrouter`, `white-circle` (planned; not yet used at skeleton stage)
+- Best-use tracks: `modal`, `white-circle`
 - Team lead: `@devspak-s8`
 - Branch of the public fork that holds the final code: `work`
 
@@ -28,20 +28,26 @@ Two families are implemented:
 
 The PQC sealed tests check functional round-trip, tampered input, wrong key,
 algorithm confusion, rejection of a legacy signature or ciphertext, the
-post-quantum key type, and that the old primitive is gone. The same command
-scores the base model and the adapter on held-out seeds, and reports pass
-rate with Wilson intervals. This is a skeleton: the generator, validator and
-harness run end to end; the model and numbers are pending.
+post-quantum key type, and that the old primitive is gone.
 
 ## Result
 
-No measured numbers yet. `result.baseline` and `result.value` in the manifest
-are `null` until the base model and the adapter are scored with the same
-command on the held-out eval set, three repeats. Greedy decoding is
-deterministic, so the reported interval is over the 20 cases in one run, not
-over the repeats. The mock harness passes 20/20 sealed cases on the reference
-fixes and 0/20 on the broken artifacts; that checks the harness, not the
-model.
+Measured on one Modal H100 with the public Halo 1.3.0 image, on 20 held-out
+cases (seeds 9000-9019), greedy decoding, max 1536 new tokens, three repeats:
+
+| Model | Passed | Pass rate | Wilson 95% |
+| --- | --- | --- | --- |
+| Base Qwen3-4B-Instruct-2507 | 9/20 | 0.45 | 0.258 to 0.658 |
+| Fixer adapter, checkpoint-60 | 20/20 | 1.00 | 0.839 to 1.000 |
+
+Per family: `token_auth` 7/10 to 10/10, `pqc_migration` 2/10 to 10/10. The
+base model hallucinates the exact `cryptography` 50.0.1 APIs. The adapter
+fixes the factory calls, imports, key serialization, ECDSA path and expiry
+check.
+
+The 20/20 is on held-out seeds but the same template families as training.
+It is not proof of general code migration. A fresh 20-case run with seeds
+10000-10019 is in progress; the result will be added to the writeup.
 
 ## How to reproduce
 
@@ -52,25 +58,33 @@ python -m zyntry.eval.score --cases zyntry/eval/cases --model hf \
 ```
 
 The adapter is scored with the same command plus
-`--adapter-id <finetune.checkpoint>`. GPUs: one. GPU type and minutes: not yet
-measured, so `run.hardware` is empty and `run.minutes` is `null`.
+`--adapter-id <finetune.checkpoint>`. Hardware: one H100. The base eval took
+12 minutes; the adapter eval took 17 minutes. The 3 repeats are deterministic,
+so the interval is over the 20 cases in one run, not over the repeats.
+
+## Training
+
+- LoRA r=64, alpha=128, 132,120,576 trainable parameters (3.18%).
+- 60 optimizer steps, 3 epochs, 311 packed examples.
+- 459.3s on one Modal H100.
+- Final average train loss 0.03417; final step loss 2.819e-05.
+- Checkpoint-60.
 
 ## What it builds on
 
-Nothing yet. Halo (`whitecircle/halo`) is the training framework. The fixer
-data, generator and evaluation are ours. The PQC targets are the NIST
-standards FIPS 203 and FIPS 204; the `cryptography` package implements them.
+Halo (`whitecircle/halo`) is the training framework. The fixer data,
+generator and evaluation are ours. The PQC targets are the NIST standards
+FIPS 203 and FIPS 204; the `cryptography` package implements them.
 
 ## Limits
 
-Skeleton stage. Two template families are implemented: HS256 token-auth repair
-and post-quantum migration from RSA, ECDSA, Ed25519 or X25519 to ML-DSA-65 or
-ML-KEM-768. The model is not trained yet. No benchmark numbers exist.
-Generalization beyond Python `unittest` repair and these migration patterns is
-untested. No speed or memory claims are made.
+The held-out cases use the same template families as training. The sealed
+tests check functional behavior, not side channels, key management, protocol
+design or supply chain. The base model passes 9/20 and the adapter passes 20/20
+on the official 20 cases. Generalization to fresh seeds and real-world code is
+not established yet. No speed or memory claims beyond the measured training
+run.
 
 ## Acknowledgment
 
-Not filled yet: the Competition Terms have not been read in full.
-
-- Rules read and accepted by: TBD
+Rules read and accepted by: TBD
