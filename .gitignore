@@ -115,3 +115,8 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Competition publication staging (adapter copy and upload helpers)
+/publish/
+# Extra generated cases stay out of the official eval set
+/zyntry/data/generated/cases/

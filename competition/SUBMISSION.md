@@ -47,20 +47,30 @@ check.
 
 The 20/20 is on held-out seeds but the same template families as training.
 It is not proof of general code migration. A fresh 20-case run with seeds
-10000-10019 is in progress; the result will be added to the writeup.
+10000-10019, generated the same way, also passes 20/20 on all three repeats.
+The mock reference passes 20/20 on that set and the mock broken artifact
+passes 0/20, so the harness can both pass and fail.
 
 ## How to reproduce
 
 ```bash
 # the one command from run.command in submission.yaml
 python -m zyntry.eval.score --cases zyntry/eval/cases --model hf \
-  --model-id Qwen/Qwen3-4B-Instruct-2507 --max-new-tokens 1536 --seeds 0 1 2
+  --model-id Qwen/Qwen3-4B-Instruct-2507 \
+  --adapter-id devspak-s8/halo-fixer-qwen3-4b-lora \
+  --max-new-tokens 1536 --seeds 0 1 2
 ```
 
-The adapter is scored with the same command plus
-`--adapter-id <finetune.checkpoint>`. Hardware: one H100. The base eval took
-12 minutes; the adapter eval took 17 minutes. The 3 repeats are deterministic,
-so the interval is over the 20 cases in one run, not over the repeats.
+Drop `--adapter-id` to score the base model: 9/20. Hardware: one H100.
+The adapter eval took 17 minutes; the base eval took 12 minutes. The 3
+repeats are deterministic, so the interval is over the 20 cases in one run,
+not over the repeats.
+
+Public artefacts:
+
+- Adapter: https://huggingface.co/devspak-s8/halo-fixer-qwen3-4b-lora
+- Dataset: https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset
+- Writeup: https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup
 
 ## Training
 
@@ -80,11 +90,11 @@ FIPS 203 and FIPS 204; the `cryptography` package implements them.
 
 The held-out cases use the same template families as training. The sealed
 tests check functional behavior, not side channels, key management, protocol
-design or supply chain. The base model passes 9/20 and the adapter passes 20/20
-on the official 20 cases. Generalization to fresh seeds and real-world code is
-not established yet. No speed or memory claims beyond the measured training
-run.
+design or supply chain. The fresh 20/20 on seeds 10000-10019 is encouraging but
+still template-generated. The base model passes 9/20 and the adapter passes
+20/20 on the official 20 cases. Generalization to real-world code is not
+established. No speed or memory claims beyond the measured training run.
 
 ## Acknowledgment
 
-Rules read and accepted by: TBD
+Rules read and accepted by: Sulayman Apatira (@devspak-s8)

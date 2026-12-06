@@ -54,8 +54,8 @@ base_commit: "2e91de0e3aab1387d608845ecc3ec119c7924775"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --max-new-tokens 1536 --seeds 0 1 2"       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --adapter-id devspak-s8/halo-fixer-qwen3-4b-lora --max-new-tokens 1536 --seeds 0 1 2"       # ONE command that reproduces your result
+  config: "zyntry/train/qwen3-4b-fixer-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 17     # how long the command takes on that hardware
@@ -102,14 +102,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/devspak-s8/halo-fixer-qwen3-4b-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "zyntry/train/qwen3-4b-fixer-lora.yaml"            # path of the Halo config you trained with
   command: "halo launch sft zyntry/train/qwen3-4b-fixer-lora.yaml"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "zyntry/data/generate.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --max-new-tokens 1536 --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --adapter-id devspak-s8/halo-fixer-qwen3-4b-lora --max-new-tokens 1536 --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds. Drop --adapter-id to score the base model (9/20).
   eval_data: "zyntry/eval/cases"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -121,7 +121,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal for the H100 SFT and both official evals, with the public Halo image. White Circle for the Halo competition, image and submission pipeline."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -150,15 +150,15 @@ final_review: true
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The adapter is a LoRA on Qwen3-4B-Instruct-2507 trained on 1,000 generated rows. Training ran 60 optimizer steps in 459.3s on one Modal H100. On the 20 held-out cases (seeds 9000-9019), the base passes 9/20 and the adapter passes 20/20. The 20/20 is on the same template families as training; a fresh 20-case run with seeds 10000-10019 is in progress. Model, dataset and writeup are pending publication."           # free form: anything else the judges should know
-limitations: "The held-out cases use the same template families as training, so 20/20 is not proof of general code migration. The sealed tests check functional behavior, not side channels, key management, protocol design or supply chain. The base model passes 9/20 and the adapter passes 20/20 on the official 20 cases. Generalization to fresh seeds and real-world code is not established yet. No speed or memory claims beyond the measured training run."     # free form: where it does not help, what it costs, what you did not test
+notes: "The adapter is a LoRA on Qwen3-4B-Instruct-2507 trained on 1,000 generated rows (seeds 2000-2999). Training ran 60 optimizer steps in 459.3s on one Modal H100. On the 20 held-out cases (seeds 9000-9019), the base passes 9/20 and the adapter passes 20/20. A fresh 20-case set (seeds 10000-10019) also passes 20/20. Adapter, dataset and writeup are public on Hugging Face."           # free form: anything else the judges should know
+limitations: "The held-out cases use the same template families as training, so 20/20 is not proof of general code migration. The sealed tests check functional behavior, not side channels, key management, protocol design or supply chain. The fresh 20/20 on seeds 10000-10019 is encouraging but still template-generated. The base model passes 9/20 and the adapter passes 20/20 on the official 20 cases. Generalization to real-world code is not established. No speed or memory claims beyond the measured training run."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

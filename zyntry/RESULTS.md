@@ -54,14 +54,6 @@ single seed range.
 - The workspace has >$355 in credits; a hard $100 workspace usage cap is set on
   the Modal dashboard to prevent any surprise spend.
 
-## Fresh-seed validation
-
-A 20-case set with seeds 10000-10019 is generated with the same generator.
-Mock reference passes 20/20 and mock broken passes 0/20 on that set. The adapter
-passes 20/20 across all three seeds and all three families. The 20/20 holds
-on both the official held-out seeds and the fresh seeds, suggesting the adapter
-learns the API patterns rather than overfitting to a single seed range.
-
 ## Harness check (not a model result)
 
 | Check | Result |
@@ -80,13 +72,21 @@ sealed tests fail the broken code. Neither is a model measurement.
 - 8 committed sample rows: 4 `token_auth`, 4 `pqc_migration`.
 - 20 committed held-out eval cases: 10 `token_auth`, 10 `pqc_migration`.
 - 20 fresh eval cases with seeds 10000-10019, generated locally.
-- 1,000-row training set generated locally, not committed.
+- 1,000-row training set (seeds 2000-2999), published at
+  https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset
 - PQC sub-families: verdict signing, token signing, hybrid encryption, key
   files.
 - Legacy variants: RSA-PSS, ECDSA-P256, Ed25519, RS256, ES256, EdDSA,
   RSA-OAEP, X25519.
 - Targets: ML-DSA-65 (FIPS 204) and ML-KEM-768 (FIPS 203), using the real
   `cryptography` 50.0.1 package already in the Halo image.
+
+## Public artefacts
+
+- Adapter: https://huggingface.co/devspak-s8/halo-fixer-qwen3-4b-lora
+- Dataset: https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset
+- Writeup: https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup
+- Code: https://github.com/devspak-s8/halo, branch `work`
 
 ## What is not measured
 
