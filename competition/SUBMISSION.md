@@ -66,6 +66,14 @@ The adapter eval took 17 minutes; the base eval took 12 minutes. The 3
 repeats are deterministic, so the interval is over the 20 cases in one run,
 not over the repeats.
 
+Training is reproducible from the public dataset. Download the 1,000-row file
+to the path the recipe expects, then launch the Halo config:
+
+```bash
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('devspak-s8/halo-fixer-dataset', 'train.jsonl', repo_type='dataset', local_dir='zyntry/data/generated')"
+halo launch sft zyntry/train/qwen3-4b-fixer-lora.yaml --report_to=none
+```
+
 Public artefacts:
 
 - Adapter: https://huggingface.co/devspak-s8/halo-fixer-qwen3-4b-lora
