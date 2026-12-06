@@ -233,7 +233,7 @@ def main() -> None:
         help="case family to generate; 'both' alternates token_auth and pqc_migration",
     )
     parser.add_argument("--out", default="zyntry/data/generated")
-    parser.add_argument("--cases", default="zyntry/eval/cases")
+    parser.add_argument("--cases", default="zyntry/data/generated/cases")
     args = parser.parse_args()
 
     out = Path(args.out)
