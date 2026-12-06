@@ -27,13 +27,18 @@ a base pass.
 
 ### Fresh-seed validation
 
-A 20-case set with seeds 10000-10019 was generated with the same generator.
-Mock reference passes 20/20 and mock broken passes 0/20 on that set. The adapter
-passes **20/20** across all three seeds and all three families (`pqc_token_signing`,
-`pqc_verdict_signing`, `pqc_hybrid_encryption`, `pqc_key_files`, `token_auth`).
-The 20/20 holds on both the official held-out seeds and the fresh seeds,
-suggesting the adapter learns the API patterns rather than overfitting to a
-single seed range.
+Two extra 20-case sets were generated with the same generator and never used
+in training.
+
+- Fresh set A, seeds 10000-10019: the adapter passes **20/20** on all three
+  repeats.
+- Fresh set B, seeds 11000-11019: the base model passes 9/20 and the adapter
+  passes **20/20** on all three repeats.
+
+Mock reference passes 20/20 and mock broken passes 0/20 on both sets. The
+adapter's 20/20 holds on three disjoint seed ranges, which suggests it learns
+the API patterns rather than overfitting to one seed range. It is still
+template-generated data.
 
 ## Training
 
@@ -72,6 +77,7 @@ sealed tests fail the broken code. Neither is a model measurement.
 - 8 committed sample rows: 4 `token_auth`, 4 `pqc_migration`.
 - 20 committed held-out eval cases: 10 `token_auth`, 10 `pqc_migration`.
 - 20 fresh eval cases with seeds 10000-10019, generated locally.
+- 20 fresh eval cases with seeds 11000-11019, generated locally.
 - 1,000-row training set (seeds 2000-2999), published at
   https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset
 - PQC sub-families: verdict signing, token signing, hybrid encryption, key
@@ -94,5 +100,5 @@ sealed tests fail the broken code. Neither is a model measurement.
   supply chain.
 - Any security claim about the migrated code beyond the sealed tests.
 - Peak GPU memory. Parameter memory was 7.74 GB.
-- Generalization to code outside this template set, though the fresh 20/20
-  on seeds 10000-10019 is encouraging.
+- Generalization to code outside this template set, though 20/20 on two
+  fresh 20-case sets is encouraging.

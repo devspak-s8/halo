@@ -59,6 +59,10 @@ image = (
         str(REPO_ROOT / "zyntry/eval/fresh_cases"),
         "/workspace/zyntry/eval/fresh_cases",
     )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/fresh_cases_b"),
+        "/workspace/zyntry/eval/fresh_cases_b",
+    )
 )
 
 app = modal.App(APP_NAME, image=image)

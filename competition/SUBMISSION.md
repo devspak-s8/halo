@@ -46,10 +46,11 @@ fixes the factory calls, imports, key serialization, ECDSA path and expiry
 check.
 
 The 20/20 is on held-out seeds but the same template families as training.
-It is not proof of general code migration. A fresh 20-case run with seeds
-10000-10019, generated the same way, also passes 20/20 on all three repeats.
-The mock reference passes 20/20 on that set and the mock broken artifact
-passes 0/20, so the harness can both pass and fail.
+It is not proof of general code migration. Two fresh 20-case runs with seeds
+10000-10019 and 11000-11019, generated the same way, also pass 20/20 on all
+three repeats. The base model passes 9/20 on the official set and 9/20 on the
+second fresh set. The mock reference passes 20/20 on both fresh sets and the
+mock broken artifact passes 0/20, so the harness can both pass and fail.
 
 ## How to reproduce
 
