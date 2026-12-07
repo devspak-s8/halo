@@ -142,6 +142,25 @@ Halo (`whitecircle/halo`) is the training framework. The fixer data, generator,
 hardening track and evaluation are ours. The PQC targets are the NIST standards
 FIPS 203 and FIPS 204; the `cryptography` package implements them.
 
+## Third-party materials
+
+- `Qwen/Qwen3-4B-Instruct-2507` (Apache-2.0), base model.
+- White Circle Halo 1.3.0, training image, harness, and submission pipeline.
+- `cryptography` 50.0.1, post-quantum APIs in the Halo image.
+- NIST FIPS 203 (ML-KEM-768) and FIPS 204 (ML-DSA-65), algorithm standards.
+
+## Platforms used
+
+- **Modal:** one H100 for the 781.1s SFT and every evaluation, including the
+  38-case hardening suite. Metered cost $27.82; billed cost $0.00 under credits.
+- **White Circle:** Halo 1.3.0 image, competition harness, and submission
+  pipeline.
+- **Hugging Face:** hosted the public adapter, dataset, and writeup Space.
+- **GitHub:** hosted the public fork `devspak-s8/halo`, branch `work`, and the
+  private working repo.
+- **X:** final competition post at
+  https://x.com/aos_tsx/status/2130038656224084324.
+
 ## Limits
 
 The held-out core cases use the same template families as training. The sealed
