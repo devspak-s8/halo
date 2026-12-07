@@ -28,10 +28,11 @@ import random
 from pathlib import Path
 
 from zyntry.common import SYSTEM, USER_TEMPLATE, render_files, run_sealed_tests, truncate
-from zyntry.data import pqc
+from zyntry.data import hardening, pqc
 
 FAMILY = "token_auth"
-FAMILIES = ("token_auth", pqc.FAMILY)
+CORE_FAMILIES = ("token_auth", pqc.FAMILY)
+FAMILIES = (*CORE_FAMILIES, hardening.FAMILY)
 MODULES = ("auth.py", "tokens.py", "session_auth.py", "token_auth.py")
 
 BUGS = {
@@ -217,6 +218,8 @@ def build_token_auth_case(seed: int) -> dict:
 def build_case(seed: int, family: str) -> dict:
     if family == pqc.FAMILY:
         return pqc.build_case(seed)
+    if family == hardening.FAMILY:
+        return hardening.build_case(seed)
     if family == FAMILY:
         return build_token_auth_case(seed)
     raise SystemExit(f"unknown family: {family}")
@@ -230,7 +233,10 @@ def main() -> None:
         "--family",
         choices=(*FAMILIES, "both"),
         default="both",
-        help="case family to generate; 'both' alternates token_auth and pqc_migration",
+        help=(
+            "case family to generate; 'both' alternates token_auth and "
+            "pqc_migration; security_hardening rotates its six subfamilies"
+        ),
     )
     parser.add_argument("--out", default="zyntry/data/generated")
     parser.add_argument("--cases", default="zyntry/data/generated/cases")
@@ -248,13 +254,15 @@ def main() -> None:
         "seed": args.seed,
         "bugs": BUGS,
         "pqc_subfamilies": list(pqc.SUBFAMILIES),
+        "hardening_subfamilies": list(hardening.SUBFAMILIES),
+        "hardening_bugs": hardening.bug_names(),
         "cases": [],
     }
     seen_families: set[str] = set()
     for index in range(args.count):
         seed = args.seed + index
         if args.family == "both":
-            family = FAMILIES[index % len(FAMILIES)]
+            family = CORE_FAMILIES[index % len(CORE_FAMILIES)]
         else:
             family = args.family
         case = build_case(seed, family)

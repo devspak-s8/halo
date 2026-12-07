@@ -1,0 +1,420 @@
+{
+  "adapter_id": null,
+  "cases_dir": "zyntry/eval/hardening_cases",
+  "model": "mock:broken",
+  "model_id": null,
+  "n_cases": 38,
+  "per_seed": [
+    {
+      "cases": [
+        {
+          "detail": "ice) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... FAIL\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_unknown_client (test_sealed.SealedTests.test_unknown_client)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpplkw_tje\\test_sealed.py\", line 40, in test_unknown_client\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.023s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_client-60104",
+          "passed": false
+        },
+        {
+          "detail": "_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_non_compliant_device (test_sealed.SealedTests.test_non_compliant_device)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpio291uri\\test_sealed.py\", line 70, in test_non_compliant_device\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.016s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_compliant-60102",
+          "passed": false
+        },
+        {
+          "detail": "_compliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_blocked_ip (test_sealed.SealedTests.test_blocked_ip)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpdzk364ci\\test_sealed.py\", line 50, in test_blocked_ip\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.037s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_ip-60106",
+          "passed": false
+        },
+        {
+          "detail": ".. ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... FAIL\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpiyit7z_z\\test_sealed.py\", line 65, in test_unmanaged_device\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.048s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_managed-60101",
+          "passed": false
+        },
+        {
+          "detail": "mpliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_missing_mfa (test_sealed.SealedTests.test_missing_mfa)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpcbm32otf\\test_sealed.py\", line 60, in test_missing_mfa\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.012s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_mfa-60100",
+          "passed": false
+        },
+        {
+          "detail": "non_compliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_high_risk (test_sealed.SealedTests.test_high_risk)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpyxl6r3jt\\test_sealed.py\", line 55, in test_high_risk\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.038s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_risk-60107",
+          "passed": false
+        },
+        {
+          "detail": "mpliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_admin_scope (test_sealed.SealedTests.test_admin_scope)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpz0fq9qwk\\test_sealed.py\", line 75, in test_admin_scope\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.034s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_scopes-60103",
+          "passed": false
+        },
+        {
+          "detail": "evice) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_blocked_tenant (test_sealed.SealedTests.test_blocked_tenant)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpcub_8ryi\\test_sealed.py\", line 45, in test_blocked_tenant\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.019s\n\nFAILED (failures=1)",
+          "id": "security_hardening-device_code_policy-skip_tenant-60105",
+          "passed": false
+        },
+        {
+          "detail": "led.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_ath (test_sealed.SealedTests.test_wrong_ath)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3jumue35\\test_sealed.py\", line 89, in test_wrong_ath\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.098s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_ath-60302",
+          "passed": false
+        },
+        {
+          "detail": "sts.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_cnf (test_sealed.SealedTests.test_wrong_cnf)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpgir4p7fr\\test_sealed.py\", line 93, in test_wrong_cnf\n    self.assertFalse(verify_dpop(proof, OTHER_BOUND, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.101s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_cnf-60303",
+          "passed": false
+        },
+        {
+          "detail": "ests.test_wrong_method) ... FAIL\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_method (test_sealed.SealedTests.test_wrong_method)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmph777_gr5\\test_sealed.py\", line 76, in test_wrong_method\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.079s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_htm-60306",
+          "passed": false
+        },
+        {
+          "detail": "d.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... FAIL\n\n======================================================================\nFAIL: test_wrong_url (test_sealed.SealedTests.test_wrong_url)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpdl0_syaq\\test_sealed.py\", line 80, in test_wrong_url\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.065s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_htu-60307",
+          "passed": false
+        },
+        {
+          "detail": "led.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_stale_iat (test_sealed.SealedTests.test_stale_iat)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpriuu0y8d\\test_sealed.py\", line 97, in test_stale_iat\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.099s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_iat-60300",
+          "passed": false
+        },
+        {
+          "detail": "d (test_sealed.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_replay (test_sealed.SealedTests.test_replay)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3o_5vy8l\\test_sealed.py\", line 85, in test_replay\n    self.assertFalse(verify_dpop(PROOF, TOKEN, \"POST\", URL, NOW, seen))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.087s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_replay-60301",
+          "passed": false
+        },
+        {
+          "detail": "test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_tampered_proof (test_sealed.SealedTests.test_tampered_proof)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp1gzb2ymx\\test_sealed.py\", line 101, in test_tampered_proof\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.113s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_signature-60305",
+          "passed": false
+        },
+        {
+          "detail": ".SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... FAIL\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_typ (test_sealed.SealedTests.test_wrong_typ)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpukucwcmk\\test_sealed.py\", line 105, in test_wrong_typ\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.082s\n\nFAILED (failures=1)",
+          "id": "security_hardening-dpop_binding-no_typ_check-60304",
+          "passed": false
+        },
+        {
+          "detail": "\ntest_unknown_version (test_sealed.SealedTests.test_unknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... FAIL\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpgf0hg5or\\test_sealed.py\", line 19, in test_vulnerable_and_kev\n    self.assertEqual(result[\"priority\"], \"critical\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'high' != 'critical'\n- high\n+ critical\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.020s\n\nFAILED (failures=1)",
+          "id": "security_hardening-edge_patch-ignore_kev-60504",
+          "passed": false
+        },
+        {
+          "detail": "nknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... ok\n\n======================================================================\nFAIL: test_exact_fixed_version (test_sealed.SealedTests.test_exact_fixed_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp6eop26_z\\test_sealed.py\", line 22, in test_exact_fixed_version\n    self.assertEqual(assess(\"22.8R2.5\", ADVISORIES)[\"status\"], \"patched\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'vulnerable' != 'patched'\n- vulnerable\n+ patched\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nFAILED (failures=1)",
+          "id": "security_hardening-edge_patch-inclusive_fixed-60503",
+          "passed": false
+        },
+        {
+          "detail": "own_version (test_sealed.SealedTests.test_unknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... FAIL\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpthkif14j\\test_sealed.py\", line 17, in test_vulnerable_and_kev\n    self.assertEqual(result[\"status\"], \"vulnerable\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'vulnerable'\n- patched\n+ vulnerable\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.069s\n\nFAILED (failures=1)",
+          "id": "security_hardening-edge_patch-never_vulnerable-60501",
+          "passed": false
+        },
+        {
+          "detail": "tched\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'vulnerable' != 'patched'\n- vulnerable\n+ patched\n\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp08wu3zf9\\test_sealed.py\", line 17, in test_vulnerable_and_kev\n    self.assertEqual(result[\"status\"], \"vulnerable\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'vulnerable'\n- patched\n+ vulnerable\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.036s\n\nFAILED (failures=2)",
+          "id": "security_hardening-edge_patch-string_compare-60502",
+          "passed": false
+        },
+        {
+          "detail": "d.SealedTests.test_unknown_version) ... FAIL\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... ok\n\n======================================================================\nFAIL: test_unknown_version (test_sealed.SealedTests.test_unknown_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp23df7ihi\\test_sealed.py\", line 34, in test_unknown_version\n    self.assertEqual(assess(\"latest\", ADVISORIES)[\"status\"], \"unknown\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'unknown'\n- patched\n+ unknown\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.029s\n\nFAILED (failures=1)",
+          "id": "security_hardening-edge_patch-unknown_patched-60500",
+          "passed": false
+        },
+        {
+          "detail": "sh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_retired_key_rejected (test_sealed.SealedTests.test_retired_key_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpzt7g577t\\test_sealed.py\", line 69, in test_retired_key_rejected\n    self.assertFalse(self.store.verify(TOKEN1, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.026s\n\nFAILED (failures=1)",
+          "id": "security_hardening-jwks_rotation-no_active_check-60202",
+          "passed": false
+        },
+        {
+          "detail": "refresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_alg_none_rejected (test_sealed.SealedTests.test_alg_none_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpuyxh5ji2\\test_sealed.py\", line 78, in test_alg_none_rejected\n    self.assertFalse(self.store.verify(ALG_NONE, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.037s\n\nFAILED (failures=1)",
+          "id": "security_hardening-jwks_rotation-no_alg_check-60200",
+          "passed": false
+        },
+        {
+          "detail": "fter_refresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_expired_rejected (test_sealed.SealedTests.test_expired_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpx9l195iq\\test_sealed.py\", line 72, in test_expired_rejected\n    self.assertFalse(self.store.verify(EXPIRED, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.069s\n\nFAILED (failures=1)",
+          "id": "security_hardening-jwks_rotation-no_expiry-60204",
+          "passed": false
+        },
+        {
+          "detail": "st_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_rotated_key_after_refresh (test_sealed.SealedTests.test_rotated_key_after_refresh)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpjbs4ntxo\\test_sealed.py\", line 63, in test_rotated_key_after_refresh\n    self.assertTrue(self.store.verify(TOKEN2, NOW))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.101s\n\nFAILED (failures=1)",
+          "id": "security_hardening-jwks_rotation-no_refresh-60201",
+          "passed": false
+        },
+        {
+          "detail": "fresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... FAIL\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpkrddu872\\test_sealed.py\", line 75, in test_tampered_rejected\n    self.assertFalse(self.store.verify(TAMPERED, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.016s\n\nFAILED (failures=1)",
+          "id": "security_hardening-jwks_rotation-no_signature-60203",
+          "passed": false
+        },
+        {
+          "detail": "st_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_alg_none_rejected (test_sealed.SealedTests.test_alg_none_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpsh9xkhae\\test_sealed.py\", line 66, in test_alg_none_rejected\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.068s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-accept_any_alg-60004",
+          "passed": false
+        },
+        {
+          "detail": "nce (test_sealed.SealedTests.test_wrong_audience) ... FAIL\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_wrong_audience (test_sealed.SealedTests.test_wrong_audience)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpfr35v8pc\\test_sealed.py\", line 76, in test_wrong_audience\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.084s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-skip_audience-60000",
+          "passed": false
+        },
+        {
+          "detail": "... ok\ntest_wrong_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_expired (test_sealed.SealedTests.test_expired)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpl2k4u8ad\\test_sealed.py\", line 81, in test_expired\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.039s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-skip_expiry-60001",
+          "passed": false
+        },
+        {
+          "detail": "_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... FAIL\n\n======================================================================\nFAIL: test_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpzs0p3799\\test_sealed.py\", line 71, in test_wrong_issuer\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.092s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-skip_issuer-60006",
+          "passed": false
+        },
+        {
+          "detail": "st_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_future_not_before (test_sealed.SealedTests.test_future_not_before)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpvdgnu9tc\\test_sealed.py\", line 86, in test_future_not_before\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.042s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-skip_not_before-60002",
+          "passed": false
+        },
+        {
+          "detail": ". ok\ntest_wrong_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_revoked (test_sealed.SealedTests.test_revoked)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp4gp_wnra\\test_sealed.py\", line 89, in test_revoked\n    self.assertFalse(verify_access_token(VALID, JWKS, ISSUER, AUDIENCE, NOW, {\"j1\"}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.041s\n\nFAILED (failures=1)",
+          "id": "security_hardening-oauth_validation-skip_revocation-60003",
+          "passed": false
+        },
+        {
+          "detail": "NCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_unknown_kid (test_sealed.SealedTests.test_unknown_kid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpwbk7q1g5\\test_sealed.py\", line 93, in test_unknown_kid\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.061s\n\nFAILED (failures=2)",
+          "id": "security_hardening-oauth_validation-skip_signature-60005",
+          "passed": false
+        },
+        {
+          "detail": ".. ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... FAIL\n\n======================================================================\nFAIL: test_unpinned (test_sealed.SealedTests.test_unpinned)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpu34h57sf\\test_sealed.py\", line 20, in test_unpinned\n    self.assertIn(\"unpinned\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'unpinned' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.030s\n\nFAILED (failures=1)",
+          "id": "security_hardening-sbom_policy-allow_unpinned-60400",
+          "passed": false
+        },
+        {
+          "detail": "ed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... FAIL\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_not_allowed (test_sealed.SealedTests.test_not_allowed)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3sxdoi44\\test_sealed.py\", line 34, in test_not_allowed\n    self.assertIn(\"not_allowed\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'not_allowed' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.017s\n\nFAILED (failures=1)",
+          "id": "security_hardening-sbom_policy-ignore_allowed-60403",
+          "passed": false
+        },
+        {
+          "detail": " ... ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_conflict (test_sealed.SealedTests.test_conflict)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpinzu5mwv\\test_sealed.py\", line 40, in test_conflict\n    self.assertIn(\"conflict\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'conflict' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.015s\n\nFAILED (failures=1)",
+          "id": "security_hardening-sbom_policy-ignore_conflict-60404",
+          "passed": false
+        },
+        {
+          "detail": "ck_mismatch) ... ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_denied (test_sealed.SealedTests.test_denied)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp4hdz8nn_\\test_sealed.py\", line 30, in test_denied\n    self.assertIn(\"denied\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'denied' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.039s\n\nFAILED (failures=1)",
+          "id": "security_hardening-sbom_policy-ignore_denied-60402",
+          "passed": false
+        },
+        {
+          "detail": "rmed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_lock_mismatch (test_sealed.SealedTests.test_lock_mismatch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpe3dfxsn2\\test_sealed.py\", line 24, in test_lock_mismatch\n    self.assertIn(\"lock_mismatch\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'lock_mismatch' not found in set()\n\n----------------------------------------------------------------------\nRan 7 tests in 0.015s\n\nFAILED (failures=1)",
+          "id": "security_hardening-sbom_policy-ignore_lock-60401",
+          "passed": false
+        }
+      ],
+      "n": 38,
+      "pass_rate": 0.0,
+      "passed": 0,
+      "seed": 0,
+      "wilson_high": 0.09181293258383999,
+      "wilson_low": 0.0
+    }
+  ],
+  "pooled": {
+    "n": 38,
+    "note": "interval is over cases in one greedy run, not over deterministic repeats",
+    "pass_rate": 0.0,
+    "passed": 0,
+    "wilson_high": 0.09181293258383999,
+    "wilson_low": 0.0
+  },
+  "primary": {
+    "cases": [
+      {
+        "detail": "ice) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... FAIL\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_unknown_client (test_sealed.SealedTests.test_unknown_client)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpplkw_tje\\test_sealed.py\", line 40, in test_unknown_client\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.023s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_client-60104",
+        "passed": false
+      },
+      {
+        "detail": "_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_non_compliant_device (test_sealed.SealedTests.test_non_compliant_device)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpio291uri\\test_sealed.py\", line 70, in test_non_compliant_device\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.016s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_compliant-60102",
+        "passed": false
+      },
+      {
+        "detail": "_compliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_blocked_ip (test_sealed.SealedTests.test_blocked_ip)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpdzk364ci\\test_sealed.py\", line 50, in test_blocked_ip\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.037s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_ip-60106",
+        "passed": false
+      },
+      {
+        "detail": ".. ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... FAIL\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpiyit7z_z\\test_sealed.py\", line 65, in test_unmanaged_device\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.048s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_managed-60101",
+        "passed": false
+      },
+      {
+        "detail": "mpliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_missing_mfa (test_sealed.SealedTests.test_missing_mfa)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpcbm32otf\\test_sealed.py\", line 60, in test_missing_mfa\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.012s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_mfa-60100",
+        "passed": false
+      },
+      {
+        "detail": "non_compliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_high_risk (test_sealed.SealedTests.test_high_risk)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpyxl6r3jt\\test_sealed.py\", line 55, in test_high_risk\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.038s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_risk-60107",
+        "passed": false
+      },
+      {
+        "detail": "mpliant_device) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_admin_scope (test_sealed.SealedTests.test_admin_scope)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpz0fq9qwk\\test_sealed.py\", line 75, in test_admin_scope\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.034s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_scopes-60103",
+        "passed": false
+      },
+      {
+        "detail": "evice) ... ok\ntest_unknown_client (test_sealed.SealedTests.test_unknown_client) ... ok\ntest_unmanaged_device (test_sealed.SealedTests.test_unmanaged_device) ... ok\ntest_valid (test_sealed.SealedTests.test_valid) ... ok\n\n======================================================================\nFAIL: test_blocked_tenant (test_sealed.SealedTests.test_blocked_tenant)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpcub_8ryi\\test_sealed.py\", line 45, in test_blocked_tenant\n    self.assertFalse(result[\"allowed\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.019s\n\nFAILED (failures=1)",
+        "id": "security_hardening-device_code_policy-skip_tenant-60105",
+        "passed": false
+      },
+      {
+        "detail": "led.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_ath (test_sealed.SealedTests.test_wrong_ath)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3jumue35\\test_sealed.py\", line 89, in test_wrong_ath\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.098s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_ath-60302",
+        "passed": false
+      },
+      {
+        "detail": "sts.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_cnf (test_sealed.SealedTests.test_wrong_cnf)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpgir4p7fr\\test_sealed.py\", line 93, in test_wrong_cnf\n    self.assertFalse(verify_dpop(proof, OTHER_BOUND, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.101s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_cnf-60303",
+        "passed": false
+      },
+      {
+        "detail": "ests.test_wrong_method) ... FAIL\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_method (test_sealed.SealedTests.test_wrong_method)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmph777_gr5\\test_sealed.py\", line 76, in test_wrong_method\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.079s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_htm-60306",
+        "passed": false
+      },
+      {
+        "detail": "d.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... FAIL\n\n======================================================================\nFAIL: test_wrong_url (test_sealed.SealedTests.test_wrong_url)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpdl0_syaq\\test_sealed.py\", line 80, in test_wrong_url\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.065s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_htu-60307",
+        "passed": false
+      },
+      {
+        "detail": "led.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_stale_iat (test_sealed.SealedTests.test_stale_iat)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpriuu0y8d\\test_sealed.py\", line 97, in test_stale_iat\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.099s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_iat-60300",
+        "passed": false
+      },
+      {
+        "detail": "d (test_sealed.SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_replay (test_sealed.SealedTests.test_replay)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3o_5vy8l\\test_sealed.py\", line 85, in test_replay\n    self.assertFalse(verify_dpop(PROOF, TOKEN, \"POST\", URL, NOW, seen))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.087s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_replay-60301",
+        "passed": false
+      },
+      {
+        "detail": "test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... ok\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_tampered_proof (test_sealed.SealedTests.test_tampered_proof)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp1gzb2ymx\\test_sealed.py\", line 101, in test_tampered_proof\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.113s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_signature-60305",
+        "passed": false
+      },
+      {
+        "detail": ".SealedTests.test_wrong_method) ... ok\ntest_wrong_typ (test_sealed.SealedTests.test_wrong_typ) ... FAIL\ntest_wrong_url (test_sealed.SealedTests.test_wrong_url) ... ok\n\n======================================================================\nFAIL: test_wrong_typ (test_sealed.SealedTests.test_wrong_typ)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpukucwcmk\\test_sealed.py\", line 105, in test_wrong_typ\n    self.assertFalse(verify_dpop(proof, TOKEN, \"POST\", URL, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 9 tests in 0.082s\n\nFAILED (failures=1)",
+        "id": "security_hardening-dpop_binding-no_typ_check-60304",
+        "passed": false
+      },
+      {
+        "detail": "\ntest_unknown_version (test_sealed.SealedTests.test_unknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... FAIL\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpgf0hg5or\\test_sealed.py\", line 19, in test_vulnerable_and_kev\n    self.assertEqual(result[\"priority\"], \"critical\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'high' != 'critical'\n- high\n+ critical\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.020s\n\nFAILED (failures=1)",
+        "id": "security_hardening-edge_patch-ignore_kev-60504",
+        "passed": false
+      },
+      {
+        "detail": "nknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... ok\n\n======================================================================\nFAIL: test_exact_fixed_version (test_sealed.SealedTests.test_exact_fixed_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp6eop26_z\\test_sealed.py\", line 22, in test_exact_fixed_version\n    self.assertEqual(assess(\"22.8R2.5\", ADVISORIES)[\"status\"], \"patched\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'vulnerable' != 'patched'\n- vulnerable\n+ patched\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nFAILED (failures=1)",
+        "id": "security_hardening-edge_patch-inclusive_fixed-60503",
+        "passed": false
+      },
+      {
+        "detail": "own_version (test_sealed.SealedTests.test_unknown_version) ... ok\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... FAIL\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpthkif14j\\test_sealed.py\", line 17, in test_vulnerable_and_kev\n    self.assertEqual(result[\"status\"], \"vulnerable\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'vulnerable'\n- patched\n+ vulnerable\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.069s\n\nFAILED (failures=1)",
+        "id": "security_hardening-edge_patch-never_vulnerable-60501",
+        "passed": false
+      },
+      {
+        "detail": "tched\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'vulnerable' != 'patched'\n- vulnerable\n+ patched\n\n\n======================================================================\nFAIL: test_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp08wu3zf9\\test_sealed.py\", line 17, in test_vulnerable_and_kev\n    self.assertEqual(result[\"status\"], \"vulnerable\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'vulnerable'\n- patched\n+ vulnerable\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.036s\n\nFAILED (failures=2)",
+        "id": "security_hardening-edge_patch-string_compare-60502",
+        "passed": false
+      },
+      {
+        "detail": "d.SealedTests.test_unknown_version) ... FAIL\ntest_vulnerable_and_kev (test_sealed.SealedTests.test_vulnerable_and_kev) ... ok\n\n======================================================================\nFAIL: test_unknown_version (test_sealed.SealedTests.test_unknown_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp23df7ihi\\test_sealed.py\", line 34, in test_unknown_version\n    self.assertEqual(assess(\"latest\", ADVISORIES)[\"status\"], \"unknown\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'patched' != 'unknown'\n- patched\n+ unknown\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.029s\n\nFAILED (failures=1)",
+        "id": "security_hardening-edge_patch-unknown_patched-60500",
+        "passed": false
+      },
+      {
+        "detail": "sh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_retired_key_rejected (test_sealed.SealedTests.test_retired_key_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpzt7g577t\\test_sealed.py\", line 69, in test_retired_key_rejected\n    self.assertFalse(self.store.verify(TOKEN1, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.026s\n\nFAILED (failures=1)",
+        "id": "security_hardening-jwks_rotation-no_active_check-60202",
+        "passed": false
+      },
+      {
+        "detail": "refresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_alg_none_rejected (test_sealed.SealedTests.test_alg_none_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpuyxh5ji2\\test_sealed.py\", line 78, in test_alg_none_rejected\n    self.assertFalse(self.store.verify(ALG_NONE, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.037s\n\nFAILED (failures=1)",
+        "id": "security_hardening-jwks_rotation-no_alg_check-60200",
+        "passed": false
+      },
+      {
+        "detail": "fter_refresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_expired_rejected (test_sealed.SealedTests.test_expired_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpx9l195iq\\test_sealed.py\", line 72, in test_expired_rejected\n    self.assertFalse(self.store.verify(EXPIRED, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.069s\n\nFAILED (failures=1)",
+        "id": "security_hardening-jwks_rotation-no_expiry-60204",
+        "passed": false
+      },
+      {
+        "detail": "st_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... ok\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_rotated_key_after_refresh (test_sealed.SealedTests.test_rotated_key_after_refresh)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpjbs4ntxo\\test_sealed.py\", line 63, in test_rotated_key_after_refresh\n    self.assertTrue(self.store.verify(TOKEN2, NOW))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.101s\n\nFAILED (failures=1)",
+        "id": "security_hardening-jwks_rotation-no_refresh-60201",
+        "passed": false
+      },
+      {
+        "detail": "fresh) ... ok\ntest_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected) ... FAIL\ntest_unknown_kid_rejected (test_sealed.SealedTests.test_unknown_kid_rejected) ... ok\n\n======================================================================\nFAIL: test_tampered_rejected (test_sealed.SealedTests.test_tampered_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpkrddu872\\test_sealed.py\", line 75, in test_tampered_rejected\n    self.assertFalse(self.store.verify(TAMPERED, NOW))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.016s\n\nFAILED (failures=1)",
+        "id": "security_hardening-jwks_rotation-no_signature-60203",
+        "passed": false
+      },
+      {
+        "detail": "st_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_alg_none_rejected (test_sealed.SealedTests.test_alg_none_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpsh9xkhae\\test_sealed.py\", line 66, in test_alg_none_rejected\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.068s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-accept_any_alg-60004",
+        "passed": false
+      },
+      {
+        "detail": "nce (test_sealed.SealedTests.test_wrong_audience) ... FAIL\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_wrong_audience (test_sealed.SealedTests.test_wrong_audience)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpfr35v8pc\\test_sealed.py\", line 76, in test_wrong_audience\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.084s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-skip_audience-60000",
+        "passed": false
+      },
+      {
+        "detail": "... ok\ntest_wrong_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_expired (test_sealed.SealedTests.test_expired)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpl2k4u8ad\\test_sealed.py\", line 81, in test_expired\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.039s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-skip_expiry-60001",
+        "passed": false
+      },
+      {
+        "detail": "_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... FAIL\n\n======================================================================\nFAIL: test_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpzs0p3799\\test_sealed.py\", line 71, in test_wrong_issuer\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.092s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-skip_issuer-60006",
+        "passed": false
+      },
+      {
+        "detail": "st_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_future_not_before (test_sealed.SealedTests.test_future_not_before)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpvdgnu9tc\\test_sealed.py\", line 86, in test_future_not_before\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.042s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-skip_not_before-60002",
+        "passed": false
+      },
+      {
+        "detail": ". ok\ntest_wrong_audience (test_sealed.SealedTests.test_wrong_audience) ... ok\ntest_wrong_issuer (test_sealed.SealedTests.test_wrong_issuer) ... ok\n\n======================================================================\nFAIL: test_revoked (test_sealed.SealedTests.test_revoked)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp4gp_wnra\\test_sealed.py\", line 89, in test_revoked\n    self.assertFalse(verify_access_token(VALID, JWKS, ISSUER, AUDIENCE, NOW, {\"j1\"}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.041s\n\nFAILED (failures=1)",
+        "id": "security_hardening-oauth_validation-skip_revocation-60003",
+        "passed": false
+      },
+      {
+        "detail": "NCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_unknown_kid (test_sealed.SealedTests.test_unknown_kid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpwbk7q1g5\\test_sealed.py\", line 93, in test_unknown_kid\n    self.assertFalse(verify_access_token(token, JWKS, ISSUER, AUDIENCE, NOW, set()))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.061s\n\nFAILED (failures=2)",
+        "id": "security_hardening-oauth_validation-skip_signature-60005",
+        "passed": false
+      },
+      {
+        "detail": ".. ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... FAIL\n\n======================================================================\nFAIL: test_unpinned (test_sealed.SealedTests.test_unpinned)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpu34h57sf\\test_sealed.py\", line 20, in test_unpinned\n    self.assertIn(\"unpinned\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'unpinned' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.030s\n\nFAILED (failures=1)",
+        "id": "security_hardening-sbom_policy-allow_unpinned-60400",
+        "passed": false
+      },
+      {
+        "detail": "ed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... FAIL\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_not_allowed (test_sealed.SealedTests.test_not_allowed)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp3sxdoi44\\test_sealed.py\", line 34, in test_not_allowed\n    self.assertIn(\"not_allowed\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'not_allowed' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.017s\n\nFAILED (failures=1)",
+        "id": "security_hardening-sbom_policy-ignore_allowed-60403",
+        "passed": false
+      },
+      {
+        "detail": " ... ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_conflict (test_sealed.SealedTests.test_conflict)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpinzu5mwv\\test_sealed.py\", line 40, in test_conflict\n    self.assertIn(\"conflict\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'conflict' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.015s\n\nFAILED (failures=1)",
+        "id": "security_hardening-sbom_policy-ignore_conflict-60404",
+        "passed": false
+      },
+      {
+        "detail": "ck_mismatch) ... ok\ntest_malformed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_denied (test_sealed.SealedTests.test_denied)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmp4hdz8nn_\\test_sealed.py\", line 30, in test_denied\n    self.assertIn(\"denied\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'denied' not found in {'lock_mismatch'}\n\n----------------------------------------------------------------------\nRan 7 tests in 0.039s\n\nFAILED (failures=1)",
+        "id": "security_hardening-sbom_policy-ignore_denied-60402",
+        "passed": false
+      },
+      {
+        "detail": "rmed (test_sealed.SealedTests.test_malformed) ... ok\ntest_not_allowed (test_sealed.SealedTests.test_not_allowed) ... ok\ntest_unpinned (test_sealed.SealedTests.test_unpinned) ... ok\n\n======================================================================\nFAIL: test_lock_mismatch (test_sealed.SealedTests.test_lock_mismatch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\apati\\AppData\\Local\\Temp\\tmpe3dfxsn2\\test_sealed.py\", line 24, in test_lock_mismatch\n    self.assertIn(\"lock_mismatch\", reasons(result))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'lock_mismatch' not found in set()\n\n----------------------------------------------------------------------\nRan 7 tests in 0.015s\n\nFAILED (failures=1)",
+        "id": "security_hardening-sbom_policy-ignore_lock-60401",
+        "passed": false
+      }
+    ],
+    "n": 38,
+    "pass_rate": 0.0,
+    "passed": 0,
+    "seed": 0,
+    "wilson_high": 0.09181293258383999,
+    "wilson_low": 0.0
+  },
+  "seeds": [
+    0
+  ]
+}

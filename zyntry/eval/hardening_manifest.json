@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "bug": "accept_any_alg",
+      "id": "security_hardening-oauth_validation-accept_any_alg-60004",
+      "seed": 60004,
+      "sha256": "877846be8e70a7f0428265cf95f9f8c2a469b6d54a90f1ddf358ba3572360653",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_signature",
+      "id": "security_hardening-oauth_validation-skip_signature-60005",
+      "seed": 60005,
+      "sha256": "bffb4673bfcf83df5fdd234fac281f56589a60e2618c82ba1b56484400fedc53",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_issuer",
+      "id": "security_hardening-oauth_validation-skip_issuer-60006",
+      "seed": 60006,
+      "sha256": "791fdb9bf7bcf5348cdf10ce50edcf299cc5df1fc41bd77796398652ae41e354",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_audience",
+      "id": "security_hardening-oauth_validation-skip_audience-60000",
+      "seed": 60000,
+      "sha256": "77278a73acc9b1b14661e0e13f941be44da68dbee3b2bd42e75cc00bd64dd7fa",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_expiry",
+      "id": "security_hardening-oauth_validation-skip_expiry-60001",
+      "seed": 60001,
+      "sha256": "95c78f600b5df87723c1e221819f48ad194a29c84bbd274d8993c219c66c9c8f",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_not_before",
+      "id": "security_hardening-oauth_validation-skip_not_before-60002",
+      "seed": 60002,
+      "sha256": "bdda06e55b5a6fbde9074e9f9fbb82a7f0d5329269f59e8570f75d571823c33b",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_revocation",
+      "id": "security_hardening-oauth_validation-skip_revocation-60003",
+      "seed": 60003,
+      "sha256": "a36a724d509fde9a49fc8daa4d1be12109ed18be2bc048734f7467b9185fad8b",
+      "subfamily": "oauth_validation"
+    },
+    {
+      "bug": "skip_client",
+      "id": "security_hardening-device_code_policy-skip_client-60104",
+      "seed": 60104,
+      "sha256": "f1b7cc03f84e963eeea57285f9e2acd4d427fc3ab09f24779cec0a787a96fa0f",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_tenant",
+      "id": "security_hardening-device_code_policy-skip_tenant-60105",
+      "seed": 60105,
+      "sha256": "89fe66a5dfc844dcd3ba272b144a7a767ce9b92d21e41473dddc7594420df0b1",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_ip",
+      "id": "security_hardening-device_code_policy-skip_ip-60106",
+      "seed": 60106,
+      "sha256": "a46000e46cf671096069ba8e085686903b897dfc50bfd6027076244bdb7fc82a",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_risk",
+      "id": "security_hardening-device_code_policy-skip_risk-60107",
+      "seed": 60107,
+      "sha256": "2ff5786e7b232e5c5d16aac3d058ac69ae104444ee106b97fd4b67c7a0700635",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_mfa",
+      "id": "security_hardening-device_code_policy-skip_mfa-60100",
+      "seed": 60100,
+      "sha256": "1916eb7a0a132d3561b3ae5566806d26e825404a0583386258ae2fa5ad80c5ec",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_managed",
+      "id": "security_hardening-device_code_policy-skip_managed-60101",
+      "seed": 60101,
+      "sha256": "362df51a5846600693dad80369adda88f158f020c05dabcd6ad6d9dab734af03",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_compliant",
+      "id": "security_hardening-device_code_policy-skip_compliant-60102",
+      "seed": 60102,
+      "sha256": "ea4fb9c4259f813474e873a581f4a56cff269785e4eef8de12fe6889ba3aab4e",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "skip_scopes",
+      "id": "security_hardening-device_code_policy-skip_scopes-60103",
+      "seed": 60103,
+      "sha256": "1c6d288401b8d5411b055e227487f2436044340bbe403ea624ab593644a6cec2",
+      "subfamily": "device_code_policy"
+    },
+    {
+      "bug": "no_alg_check",
+      "id": "security_hardening-jwks_rotation-no_alg_check-60200",
+      "seed": 60200,
+      "sha256": "809a6905643265f06652c51bba4dc45cb6d8d0b53aca17977d097c41a7cb2f0a",
+      "subfamily": "jwks_rotation"
+    },
+    {
+      "bug": "no_refresh",
+      "id": "security_hardening-jwks_rotation-no_refresh-60201",
+      "seed": 60201,
+      "sha256": "33a35874bfa55ee5bfa84a07c03d61f9e2eeb0e6aa717ef57f06821c1865e45f",
+      "subfamily": "jwks_rotation"
+    },
+    {
+      "bug": "no_active_check",
+      "id": "security_hardening-jwks_rotation-no_active_check-60202",
+      "seed": 60202,
+      "sha256": "f7ca35ef335d545c5044b0b5e6e3614e3e732c6de1c04db82f323b6de1ca769b",
+      "subfamily": "jwks_rotation"
+    },
+    {
+      "bug": "no_signature",
+      "id": "security_hardening-jwks_rotation-no_signature-60203",
+      "seed": 60203,
+      "sha256": "a711337c73861601f8c87bb48a2a328f07052f8437d4201b5eb8c45a0ca968aa",
+      "subfamily": "jwks_rotation"
+    },
+    {
+      "bug": "no_expiry",
+      "id": "security_hardening-jwks_rotation-no_expiry-60204",
+      "seed": 60204,
+      "sha256": "32f111beb7968a462405694a10638c636885a1364270a76d2726e9fd25142d4b",
+      "subfamily": "jwks_rotation"
+    },
+    {
+      "bug": "no_typ_check",
+      "id": "security_hardening-dpop_binding-no_typ_check-60304",
+      "seed": 60304,
+      "sha256": "2612e54da45415792d33188757329513e9bf9a0c02df67481ad8f5788ac00d74",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_signature",
+      "id": "security_hardening-dpop_binding-no_signature-60305",
+      "seed": 60305,
+      "sha256": "dfc5cffa82f38db4cce5ccac6d2e6376ad23b999a7ff273c914200e257696bd5",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_htm",
+      "id": "security_hardening-dpop_binding-no_htm-60306",
+      "seed": 60306,
+      "sha256": "ca99215bead77019aadcbede5d024c3223a8376c2bf71874b2347cedd812f080",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_htu",
+      "id": "security_hardening-dpop_binding-no_htu-60307",
+      "seed": 60307,
+      "sha256": "e2a463ee2cb206536581b12171c92afb298aa1d043f324c144dbedb066cec320",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_iat",
+      "id": "security_hardening-dpop_binding-no_iat-60300",
+      "seed": 60300,
+      "sha256": "933e08b4c1a7e83a8b27c981690e856b33a835850aa81a50ac2271861734d6cc",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_replay",
+      "id": "security_hardening-dpop_binding-no_replay-60301",
+      "seed": 60301,
+      "sha256": "45bdb8a83e9bd04960fb5dd5d037dd75a264aa545f65dc046ff31e8780146e61",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_ath",
+      "id": "security_hardening-dpop_binding-no_ath-60302",
+      "seed": 60302,
+      "sha256": "1c0932021c0482a35a72d9daf4bbd77d369b78306266b95b54dd368e679ec9ce",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "no_cnf",
+      "id": "security_hardening-dpop_binding-no_cnf-60303",
+      "seed": 60303,
+      "sha256": "8243bad9a3d0cac2bfde26f9c18cf957822b9ae6a7c3c60e57fc4d53f8636141",
+      "subfamily": "dpop_binding"
+    },
+    {
+      "bug": "allow_unpinned",
+      "id": "security_hardening-sbom_policy-allow_unpinned-60400",
+      "seed": 60400,
+      "sha256": "3209e254da614903041b0f009ef0c4910ff464004ec0d71a8653a4a2dea91994",
+      "subfamily": "sbom_policy"
+    },
+    {
+      "bug": "ignore_lock",
+      "id": "security_hardening-sbom_policy-ignore_lock-60401",
+      "seed": 60401,
+      "sha256": "20d6e47aba5afbe691e9e0bd3b7edc79e972a61c0171e37dc3bbb2394f56b791",
+      "subfamily": "sbom_policy"
+    },
+    {
+      "bug": "ignore_denied",
+      "id": "security_hardening-sbom_policy-ignore_denied-60402",
+      "seed": 60402,
+      "sha256": "1e37fe7ca397916f6dbb36704e142076f5ddfd34b25b89227ab5c0ff099b1b9f",
+      "subfamily": "sbom_policy"
+    },
+    {
+      "bug": "ignore_allowed",
+      "id": "security_hardening-sbom_policy-ignore_allowed-60403",
+      "seed": 60403,
+      "sha256": "f77678ee07d19f8a29853899c61068f3f2e026a28c07460a7e314694fab77c6e",
+      "subfamily": "sbom_policy"
+    },
+    {
+      "bug": "ignore_conflict",
+      "id": "security_hardening-sbom_policy-ignore_conflict-60404",
+      "seed": 60404,
+      "sha256": "fbbd2713a51506e176c0dfdd36668c1a24487aefdf71dee3bd7d414f6330cd88",
+      "subfamily": "sbom_policy"
+    },
+    {
+      "bug": "unknown_patched",
+      "id": "security_hardening-edge_patch-unknown_patched-60500",
+      "seed": 60500,
+      "sha256": "ced2d59188e8f9a3a6f0a01cf6e314e47c05aa9b47039ecefcccecd782e81259",
+      "subfamily": "edge_patch"
+    },
+    {
+      "bug": "never_vulnerable",
+      "id": "security_hardening-edge_patch-never_vulnerable-60501",
+      "seed": 60501,
+      "sha256": "fdd5c80f3b74a241815d73108d4f0d7915e70cb3d99fa88404924a8fef6e39df",
+      "subfamily": "edge_patch"
+    },
+    {
+      "bug": "string_compare",
+      "id": "security_hardening-edge_patch-string_compare-60502",
+      "seed": 60502,
+      "sha256": "241727e0d9c31a9342ed94fefda2b694fa51dbb644e2aefe463864a1e331a83e",
+      "subfamily": "edge_patch"
+    },
+    {
+      "bug": "inclusive_fixed",
+      "id": "security_hardening-edge_patch-inclusive_fixed-60503",
+      "seed": 60503,
+      "sha256": "cecb7642f861e9c9ca3ad8b414ce97c247ac109dcddfc94ed01239aedf80aade",
+      "subfamily": "edge_patch"
+    },
+    {
+      "bug": "ignore_kev",
+      "id": "security_hardening-edge_patch-ignore_kev-60504",
+      "seed": 60504,
+      "sha256": "580d4f40eae82826fb951e8ed494eec9450e140293fc15f0a25be0a238b0b921",
+      "subfamily": "edge_patch"
+    }
+  ],
+  "count": 38,
+  "families": [
+    "security_hardening"
+  ]
+}

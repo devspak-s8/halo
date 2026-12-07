@@ -1,0 +1,420 @@
+{
+  "adapter_id": null,
+  "cases_dir": "zyntry/eval/hardening_cases",
+  "model": "mock:reference",
+  "model_id": null,
+  "n_cases": 38,
+  "per_seed": [
+    {
+      "cases": [
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_client-60104",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_compliant-60102",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_ip-60106",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_managed-60101",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_mfa-60100",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_risk-60107",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_scopes-60103",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-device_code_policy-skip_tenant-60105",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_ath-60302",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_cnf-60303",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_htm-60306",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_htu-60307",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_iat-60300",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_replay-60301",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_signature-60305",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-dpop_binding-no_typ_check-60304",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-edge_patch-ignore_kev-60504",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-edge_patch-inclusive_fixed-60503",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-edge_patch-never_vulnerable-60501",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-edge_patch-string_compare-60502",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-edge_patch-unknown_patched-60500",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-jwks_rotation-no_active_check-60202",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-jwks_rotation-no_alg_check-60200",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-jwks_rotation-no_expiry-60204",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-jwks_rotation-no_refresh-60201",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-jwks_rotation-no_signature-60203",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-accept_any_alg-60004",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_audience-60000",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_expiry-60001",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_issuer-60006",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_not_before-60002",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_revocation-60003",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-oauth_validation-skip_signature-60005",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-sbom_policy-allow_unpinned-60400",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-sbom_policy-ignore_allowed-60403",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-sbom_policy-ignore_conflict-60404",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-sbom_policy-ignore_denied-60402",
+          "passed": true
+        },
+        {
+          "detail": null,
+          "id": "security_hardening-sbom_policy-ignore_lock-60401",
+          "passed": true
+        }
+      ],
+      "n": 38,
+      "pass_rate": 1.0,
+      "passed": 38,
+      "seed": 0,
+      "wilson_high": 1.0,
+      "wilson_low": 0.90818706741616
+    }
+  ],
+  "pooled": {
+    "n": 38,
+    "note": "interval is over cases in one greedy run, not over deterministic repeats",
+    "pass_rate": 1.0,
+    "passed": 38,
+    "wilson_high": 1.0,
+    "wilson_low": 0.90818706741616
+  },
+  "primary": {
+    "cases": [
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_client-60104",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_compliant-60102",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_ip-60106",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_managed-60101",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_mfa-60100",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_risk-60107",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_scopes-60103",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-device_code_policy-skip_tenant-60105",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_ath-60302",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_cnf-60303",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_htm-60306",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_htu-60307",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_iat-60300",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_replay-60301",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_signature-60305",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-dpop_binding-no_typ_check-60304",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-edge_patch-ignore_kev-60504",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-edge_patch-inclusive_fixed-60503",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-edge_patch-never_vulnerable-60501",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-edge_patch-string_compare-60502",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-edge_patch-unknown_patched-60500",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-jwks_rotation-no_active_check-60202",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-jwks_rotation-no_alg_check-60200",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-jwks_rotation-no_expiry-60204",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-jwks_rotation-no_refresh-60201",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-jwks_rotation-no_signature-60203",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-accept_any_alg-60004",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_audience-60000",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_expiry-60001",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_issuer-60006",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_not_before-60002",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_revocation-60003",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-oauth_validation-skip_signature-60005",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-sbom_policy-allow_unpinned-60400",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-sbom_policy-ignore_allowed-60403",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-sbom_policy-ignore_conflict-60404",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-sbom_policy-ignore_denied-60402",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "id": "security_hardening-sbom_policy-ignore_lock-60401",
+        "passed": true
+      }
+    ],
+    "n": 38,
+    "pass_rate": 1.0,
+    "passed": 38,
+    "seed": 0,
+    "wilson_high": 1.0,
+    "wilson_low": 0.90818706741616
+  },
+  "seeds": [
+    0
+  ]
+}

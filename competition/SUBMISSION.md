@@ -19,7 +19,7 @@ courtroom loop: the broken artifact, the exact failing-test evidence, and a
 fix that passes the sealed suite. The model returns corrected files rather
 than a patch, so evaluation needs no patch tool and no network.
 
-Two families are implemented:
+The core set has two families:
 
 - `token_auth`: repair an HS256 verifier that skips a security check.
 - `pqc_migration`: migrate RSA, ECDSA, Ed25519 or X25519 code to ML-DSA-65
@@ -30,6 +30,23 @@ The PQC sealed tests check functional round-trip, tampered input, wrong key,
 algorithm confusion, rejection of a legacy signature or ciphertext, the
 post-quantum key type, and that the old primitive is gone.
 
+The v2 adapter also covers a separate 38-case security hardening track. It is
+not part of the official 20-case score. The six controls map to current
+breach patterns:
+
+- `oauth_validation`: algorithm allowlist, signature, issuer, audience,
+  expiry, not-before, and revocation by `jti`.
+- `device_code_policy`: client allowlist, tenant and IP blocks, risk ceiling,
+  MFA, managed and compliant device, and scopes.
+- `jwks_rotation`: refresh on an unknown `kid`, retired-key rejection,
+  expiry, signature, and algorithm.
+- `dpop_binding`: proof signature, `htm`, `htu`, `iat`, replay, `ath`, and
+  `cnf.jkt` binding.
+- `sbom_policy`: `==` pins, lockfile match, denylist, allowlist, and duplicate
+  conflict detection.
+- `edge_patch`: numeric version order, introduced and fixed ranges, KEV
+  priority, and unknown versions.
+
 ## Result
 
 Measured on one Modal H100 with the public Halo 1.3.0 image, on 20 held-out
@@ -38,19 +55,40 @@ cases (seeds 9000-9019), greedy decoding, max 1536 new tokens, three repeats:
 | Model | Passed | Pass rate | Wilson 95% |
 | --- | --- | --- | --- |
 | Base Qwen3-4B-Instruct-2507 | 9/20 | 0.45 | 0.258 to 0.658 |
-| Fixer adapter, checkpoint-60 | 20/20 | 1.00 | 0.839 to 1.000 |
+| Fixer core adapter, checkpoint-60, 1,000 rows | 20/20 | 1.00 | 0.839 to 1.000 |
+| Combined v1, checkpoint-120, 2,200 rows | 20/20 | 1.00 | 0.839 to 1.000 |
+| Combined v2, checkpoint-135, 2,440 rows | 20/20 | 1.00 | 0.839 to 1.000 |
 
-Per family: `token_auth` 7/10 to 10/10, `pqc_migration` 2/10 to 10/10. The
-base model hallucinates the exact `cryptography` 50.0.1 APIs. The adapter
-fixes the factory calls, imports, key serialization, ECDSA path and expiry
-check.
+Per family for the v2 adapter: `token_auth` 10/10 and `pqc_migration` 10/10.
+The base model passes 7/10 and 2/10. The base model hallucinates the exact
+`cryptography` 50.0.1 APIs. The adapter fixes the factory calls, imports, key
+serialization, ECDSA path and expiry check.
 
-The 20/20 is on held-out seeds but the same template families as training.
-It is not proof of general code migration. Two fresh 20-case runs with seeds
+The 20/20 is on held-out seeds but the same template families as training. It
+is not proof of general code migration. Fresh 20-case sets with seeds
 10000-10019 and 11000-11019, generated the same way, also pass 20/20 on all
-three repeats. The base model passes 9/20 on the official set and 9/20 on the
-second fresh set. The mock reference passes 20/20 on both fresh sets and the
-mock broken artifact passes 0/20, so the harness can both pass and fail.
+three repeats with the v2 adapter. The base model passes 9/20 on the official
+set and 9/20 on the second fresh set.
+
+The separate 38-case hardening suite, one case per bug variant, seed 0:
+
+| Model | Passed | Wilson 95% |
+| --- | --- | --- |
+| Base Qwen3-4B-Instruct-2507 | 9/38 | 0.130 to 0.392 |
+| Fixer core adapter, checkpoint-60 | 11/38 | 0.170 to 0.448 |
+| Combined v1, checkpoint-120, 2,200 rows | 32/38 | 0.696 to 0.926 |
+| Combined v2, checkpoint-135, 2,440 rows | 38/38 | 0.908 to 1.000 |
+
+The v1 six failures were three device-code cases (`skip_client`,
+`skip_compliant`, `skip_mfa`) and three DPoP cases (`no_ath`, `no_iat`,
+`no_typ_check`). The 1,200-row sweep selected a subfamily by seed modulo 6 and
+a bug by seed modulo the bug count. With 8 bugs in each of those two families,
+both moduli are even, so only even bug indices were generated. Four
+device-code variants and four DPoP variants were missing from training. The v2
+dataset adds 240 rows for those eight variants, and v2 passes all 38.
+
+The harness checks are `mock:reference` 38/38 and `mock:broken` 0/38. Those are
+harness checks, not model results.
 
 ## How to reproduce
 
@@ -63,16 +101,15 @@ python -m zyntry.eval.score --cases zyntry/eval/cases --model hf \
 ```
 
 Drop `--adapter-id` to score the base model: 9/20. Hardware: one H100.
-The adapter eval took 17 minutes; the base eval took 12 minutes. The 3
-repeats are deterministic, so the interval is over the 20 cases in one run,
-not over the repeats.
+The 3 repeats are deterministic, so the interval is over the 20 cases in one
+run, not over the repeats.
 
-Training is reproducible from the public dataset. Download the 1,000-row file
-to the path the recipe expects, then launch the Halo config:
+Training is reproducible from the public dataset. Download the 2,440-row file
+to the path the v2 recipe expects, then launch the Halo config:
 
 ```bash
-python -c "from huggingface_hub import hf_hub_download; hf_hub_download('devspak-s8/halo-fixer-dataset', 'train.jsonl', repo_type='dataset', local_dir='zyntry/data/generated')"
-halo launch sft zyntry/train/qwen3-4b-fixer-lora.yaml --report_to=none
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('devspak-s8/halo-fixer-dataset', 'train_hardened_v2.jsonl', repo_type='dataset', local_dir='zyntry/data/generated')"
+halo launch sft zyntry/train/qwen3-4b-fixer-hardened-v2.yaml --report_to=none
 ```
 
 Public artefacts:
@@ -83,26 +120,44 @@ Public artefacts:
 
 ## Training
 
-- LoRA r=64, alpha=128, 132,120,576 trainable parameters (3.18%).
-- 60 optimizer steps, 3 epochs, 311 packed examples.
+V2 combined adapter:
+
+- LoRA r=64, alpha=128, 132,120,576 trainable parameters (3.18% of 4.15B).
+- 2,440 rows: 1,000 core, 1,200 hardening sweep, 240 coverage supplement.
+- 135 optimizer steps, 3 epochs, 4096-token packing.
+- 781.1s on one Modal H100.
+- Final train loss 0.01501.
+- Checkpoint-135.
+
+Core adapter, checkpoint-60:
+
+- 1,000 rows, 60 optimizer steps, 3 epochs, 311 packed examples.
 - 459.3s on one Modal H100.
 - Final average train loss 0.03417; final step loss 2.819e-05.
 - Checkpoint-60.
 
 ## What it builds on
 
-Halo (`whitecircle/halo`) is the training framework. The fixer data,
-generator and evaluation are ours. The PQC targets are the NIST standards
+Halo (`whitecircle/halo`) is the training framework. The fixer data, generator,
+hardening track and evaluation are ours. The PQC targets are the NIST standards
 FIPS 203 and FIPS 204; the `cryptography` package implements them.
 
 ## Limits
 
-The held-out cases use the same template families as training. The sealed
+The held-out core cases use the same template families as training. The sealed
 tests check functional behavior, not side channels, key management, protocol
-design or supply chain. The fresh 20/20 on seeds 10000-10019 is encouraging but
-still template-generated. The base model passes 9/20 and the adapter passes
-20/20 on the official 20 cases. Generalization to real-world code is not
-established. No speed or memory claims beyond the measured training run.
+design or supply chain. The 20/20 on two fresh sets is encouraging but still
+template-generated. The 38 hardening cases are also template-generated and test
+the named controls and API use, not real deployments. The hardening tests do not
+check timing side channels, key custody, hardware roots of trust, network
+policy enforcement, or incident response. The OAuth, JWKS and DPoP cases use
+Ed25519 fixtures; they do not cover RSA, ECDSA, or every parsing edge. The
+device-code case is a policy function, not an Entra ID Conditional Access
+deployment. The SBOM case checks a requirements file and a lock mapping, not a
+full dependency graph or build provenance. The edge-patch case compares version
+strings and advisory ranges, not live asset inventory or vendor backports.
+Generalization to real-world code is not established. No speed or memory claims
+beyond the measured training run.
 
 ## Acknowledgment
 

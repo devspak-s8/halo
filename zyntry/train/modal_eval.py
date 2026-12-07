@@ -63,10 +63,35 @@ image = (
         str(REPO_ROOT / "zyntry/eval/fresh_cases_b"),
         "/workspace/zyntry/eval/fresh_cases_b",
     )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/hardening_cases"),
+        "/workspace/zyntry/eval/hardening_cases",
+    )
 )
 
 app = modal.App(APP_NAME, image=image)
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True, version=2)
+
+SUITES = {
+    "official": "zyntry/eval/cases",
+    "fresh-a": "zyntry/eval/fresh_cases",
+    "fresh-b": "zyntry/eval/fresh_cases_b",
+    "hardening": "zyntry/eval/hardening_cases",
+}
+
+
+def _commit_volume() -> None:
+    """Commit with retries so a transient conflict does not lose a result."""
+    import time
+
+    for attempt in range(5):
+        try:
+            volume.commit()
+            return
+        except Exception as exc:
+            print(f"volume commit failed ({attempt + 1}/5): {exc}", flush=True)
+            time.sleep(5)
+    raise RuntimeError("volume commit failed after 5 attempts")
 
 
 @app.function(
@@ -116,8 +141,80 @@ def evaluate(
     out_path = f"/mnt/halo/results/{name}.json"
     with open(out_path, "w", encoding="utf-8") as handle:
         handle.write(result.stdout)
-    volume.commit()
+    _commit_volume()
     return out_path
+
+
+@app.function(
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=7200,
+)
+def evaluate_suite(
+    adapter: str = "",
+    seeds: str = "0 1 2",
+    max_new_tokens: int = 1536,
+    suites: str = "official,fresh-a,fresh-b,hardening",
+    tag_prefix: str = "",
+) -> str:
+    """Score one adapter on several suites in one container, then commit once.
+
+    The hardening suite uses one seed by default because it already has one
+    case per bug variant. The core suites use the requested seeds.
+    """
+    import json
+    import os
+    import subprocess
+
+    os.makedirs("/mnt/halo/results", exist_ok=True)
+    os.chdir("/workspace")
+    summary = {}
+    for name in [item.strip() for item in suites.split(",") if item.strip()]:
+        if name not in SUITES:
+            raise ValueError(f"unknown suite: {name}")
+        cases = SUITES[name]
+        suite_seeds = "0" if name == "hardening" else seeds
+        cmd = [
+            "python",
+            "-m",
+            "zyntry.eval.score",
+            "--cases",
+            cases,
+            "--model",
+            "hf",
+            "--model-id",
+            "Qwen/Qwen3-4B-Instruct-2507",
+            "--seeds",
+            *suite_seeds.split(),
+            "--max-new-tokens",
+            str(max_new_tokens),
+        ]
+        if adapter:
+            cmd.extend(["--adapter-id", adapter])
+        print("RUN " + " ".join(cmd), flush=True)
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        print(result.stdout, flush=True)
+        if result.stderr:
+            print(result.stderr, flush=True)
+        if result.returncode != 0:
+            raise RuntimeError(f"score failed for {name} with exit code {result.returncode}")
+        data = json.loads(result.stdout)
+        out_path = f"/mnt/halo/results/{tag_prefix}{name}.json"
+        with open(out_path, "w", encoding="utf-8") as handle:
+            handle.write(result.stdout)
+        primary = data["primary"]
+        summary[name] = {
+            "passed": primary["passed"],
+            "n": primary["n"],
+            "wilson_low": primary["wilson_low"],
+            "wilson_high": primary["wilson_high"],
+            "failures": [
+                row["id"] for row in primary["cases"] if not row["passed"]
+            ],
+        }
+    _commit_volume()
+    return json.dumps(summary, indent=2, sort_keys=True)
 
 
 @app.local_entrypoint()
@@ -126,8 +223,15 @@ def main(
     seeds: str = "0 1 2",
     cases: str = "zyntry/eval/cases",
     tag: str = "",
+    max_new_tokens: int = 1536,
 ) -> None:
     print(
         "REPORT",
-        evaluate.remote(adapter=adapter, seeds=seeds, cases=cases, tag=tag),
+        evaluate.remote(
+            adapter=adapter,
+            seeds=seeds,
+            cases=cases,
+            tag=tag,
+            max_new_tokens=max_new_tokens,
+        ),
     )

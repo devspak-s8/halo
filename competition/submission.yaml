@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: ["modal", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "A verifier-trained fixer: Qwen3-4B for Python repair and post-quantum migration"
+title: "A verifier-trained fixer: Qwen3-4B for Python repair, PQC migration, and security hardening"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-train Qwen/Qwen3-4B-Instruct-2507 with Halo to repair broken Python artifacts and migrate legacy cryptography to post-quantum standards against sealed unittest suites. Each training row is a broken artifact, the exact failing-test evidence, and a fix that passes the suite. Two families are implemented: HS256 token-auth repair, and post-quantum migration of RSA, ECDSA, Ed25519 and X25519 code to ML-DSA-65 (FIPS 204) or ML-KEM-768 (FIPS 203) using the real cryptography 50.0.1 package already in the Halo image. The sealed tests check functional round-trip, tampered input, wrong key, algorithm confusion, legacy-signature or legacy-ciphertext rejection, the post-quantum key type, and that the old primitive is gone. The eval holds out disjoint seeds, runs the same sealed tests on the base model and the adapter, and reports pass rate with Wilson intervals. On 20 held-out cases (seeds 9000-9019), the base model passes 9/20 and the adapter passes 20/20. The 20/20 is on the same template families as training, not a claim of general code migration."
+description: "Post-train Qwen/Qwen3-4B-Instruct-2507 with Halo to repair broken Python artifacts and migrate legacy cryptography to post-quantum standards against sealed unittest suites. Each row is a broken artifact, the exact failing-test evidence, and a fix that passes the suite. The core set has two families: HS256 token-auth repair, and PQC migration of RSA, ECDSA, Ed25519 and X25519 code to ML-DSA-65 (FIPS 204) or ML-KEM-768 (FIPS 203) using the real cryptography 50.0.1 package in the Halo image. A separate 38-case hardening track covers OAuth token validation and revocation, device-code policy, JWKS rotation, DPoP binding, SBOM pinning, and edge patch assessment. The v2 adapter trains on 2,440 rows: 1,000 core rows, 1,200 hardening rows, and a 240-row supplement for eight bug variants the first sweep missed. On 20 held-out core cases (seeds 9000-9019), the base model passes 9/20 and the adapter passes 20/20. On the 38 hardening cases, the base passes 9/38 and the adapter passes 38/38. The core 20/20 is on the same template families as training, not a claim of general code migration."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,10 +55,10 @@ base_commit: "2e91de0e3aab1387d608845ecc3ec119c7924775"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --adapter-id devspak-s8/halo-fixer-qwen3-4b-lora --max-new-tokens 1536 --seeds 0 1 2"       # ONE command that reproduces your result
-  config: "zyntry/train/qwen3-4b-fixer-lora.yaml"        # path of the configuration it uses, if any
+  config: "zyntry/train/qwen3-4b-fixer-hardened-v2.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 17     # how long the command takes on that hardware
+  minutes: 20     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -74,7 +74,7 @@ result:
   value: 1.0       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "greedy decoding (deterministic), max 1536 new tokens, one file per case, held-out eval seeds 9000+; 3 repeats, interval over the 20 cases in one run"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "greedy decoding (deterministic), max 1536 new tokens, one file per case, held-out eval seeds 9000+; 3 repeats, interval over the 20 cases in one run; adapter is the v2 combined checkpoint-135"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -104,10 +104,10 @@ optimization:
 finetune:
   checkpoint: "https://huggingface.co/devspak-s8/halo-fixer-qwen3-4b-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "zyntry/train/qwen3-4b-fixer-lora.yaml"            # path of the Halo config you trained with
-  command: "halo launch sft zyntry/train/qwen3-4b-fixer-lora.yaml"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "zyntry/train/qwen3-4b-fixer-hardened-v2.yaml"            # path of the Halo config you trained with
+  command: "halo launch sft zyntry/train/qwen3-4b-fixer-hardened-v2.yaml"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/devspak-s8/halo-fixer-dataset"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "zyntry/data/generate.py"      # path of the code that generated it
+  dataset_code: "zyntry/data/generate.py"      # path of the code that generated it. The 240-row supplement is generated by zyntry/data/generate_hardening_supplement.py.
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -m zyntry.eval.score --cases zyntry/eval/cases --model hf --model-id Qwen/Qwen3-4B-Instruct-2507 --adapter-id devspak-s8/halo-fixer-qwen3-4b-lora --max-new-tokens 1536 --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds. Drop --adapter-id to score the base model (9/20).
   eval_data: "zyntry/eval/cases"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
@@ -120,7 +120,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal for the H100 SFT and both official evals, with the public Halo image. White Circle for the Halo competition, image and submission pipeline."          # which partner platforms you used, and for what
+  used: "Modal for the H100 SFT and every eval, including the 38-case hardening suite, with the public Halo image. White Circle for the Halo competition, image and submission pipeline."          # which partner platforms you used, and for what
   url: "https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup"           # where to look at what you built, for example a demo
   video: ""
 
@@ -157,8 +157,8 @@ writeup: "https://huggingface.co/spaces/devspak-s8/halo-fixer-writeup"         #
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The adapter is a LoRA on Qwen3-4B-Instruct-2507 trained on 1,000 generated rows (seeds 2000-2999). Training ran 60 optimizer steps in 459.3s on one Modal H100. On the 20 held-out cases (seeds 9000-9019), the base passes 9/20 and the adapter passes 20/20. Two fresh 20-case sets (seeds 10000-10019 and 11000-11019) also pass 20/20; the base passes 9/20 on the second. Adapter, dataset and writeup are public on Hugging Face."           # free form: anything else the judges should know
-limitations: "The held-out cases use the same template families as training, so 20/20 is not proof of general code migration. The sealed tests check functional behavior, not side channels, key management, protocol design or supply chain. The 20/20 on two fresh sets is encouraging but still template-generated. The base model passes 9/20 and the adapter passes 20/20 on the official 20 cases. Generalization to real-world code is not established. No speed or memory claims beyond the measured training run."     # free form: where it does not help, what it costs, what you did not test
+notes: "The submission adapter is a v2 LoRA on Qwen3-4B-Instruct-2507 trained on 2,440 generated rows: 1,000 core rows (seeds 2000-2999), 1,200 security hardening rows (seeds 40000-41199), and a 240-row supplement (seeds 80000+) for eight variants the first sweep missed. Training ran 135 optimizer steps in 781.1s on one Modal H100, final train loss 0.01501. On the 20 held-out core cases (seeds 9000-9019), the base passes 9/20 and the adapter passes 20/20; fresh core sets A and B (seeds 10000-10019 and 11000-11019) also pass 20/20 on all three repeats. On the 38 hardening cases, the base passes 9/38, the original core adapter passes 11/38, the first combined adapter passes 32/38, and the v2 adapter passes 38/38. Harness checks: mock reference 38/38, mock broken 0/38. Adapter, dataset, and writeup are public on Hugging Face. Metered Modal cost was $27.82, billed $0.00 under credits and a $100 workspace cap."           # free form: anything else the judges should know
+limitations: "The held-out core cases use the same template families as training, so 20/20 is not proof of general code migration. The 38 hardening cases are template-generated and test the named controls and API use, not real deployments. The sealed tests do not check timing side channels, key custody, hardware roots of trust, network policy enforcement, or incident response. The OAuth, JWKS and DPoP cases use Ed25519 fixtures; they do not cover RSA, ECDSA, or every parsing edge. The device-code case is a policy function, not an Entra ID Conditional Access deployment. The SBOM case checks a requirements file and a lock mapping, not a full dependency graph or build provenance. The edge-patch case compares version strings and advisory ranges, not live asset inventory or vendor backports. Generalization to real-world code is not established. No speed or memory claims beyond the measured training run."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
