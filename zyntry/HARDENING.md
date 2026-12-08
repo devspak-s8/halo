@@ -71,6 +71,8 @@ are deterministic.
 | Core adapter, checkpoint-60 | 11/38 | 0.170 to 0.448 |
 | Combined v1, checkpoint-120, 2,200 rows | 32/38 | 0.696 to 0.926 |
 | Combined v2, checkpoint-135, 2,440 rows | 38/38 | 0.908 to 1.000 |
+| Combined v3, checkpoint-141, 2,560 rows | 38/38 | 0.908 to 1.000 |
+| Combined v4, checkpoint-150, 2,680 rows | 38/38 | 0.908 to 1.000 |
 
 The v1 six failures were `device_code_policy` `skip_client`, `skip_compliant`
 and `skip_mfa`, and `dpop_binding` `no_ath`, `no_iat` and `no_typ_check`. The
@@ -81,8 +83,9 @@ ever generated. Four device-code variants and four DPoP variants were missing
 from training. The v2 dataset adds 240 rows for those eight variants, and v2
 passes all 38.
 
-The v2 adapter also passes the 20 official core cases at 20/20. The fresh core
-sets are reported in `RESULTS.md`.
+The v2, v3 and v4 adapters also pass the 20 official core cases at 20/20. The
+fresh core sets are reported in `RESULTS.md`. The independent challenge sets
+are reported in `CHALLENGE.md`.
 
 ## Layout
 
@@ -96,11 +99,18 @@ sets are reported in `RESULTS.md`.
   their case JSON files.
 - `zyntry/data/generated/train_hardened.jsonl`: 2,200 rows, the v1 mix.
 - `zyntry/data/generated/train_hardened_v2.jsonl`: 2,440 rows, the v2 mix.
+- `zyntry/data/generated/train_hardened_v3.jsonl`: 2,560 rows, the v3 mix.
+- `zyntry/data/generated/train_hardened_v4.jsonl`: 2,680 rows, the v4 mix.
 - `zyntry/train/qwen3-4b-fixer-hardened.yaml`: v1 SFT recipe.
 - `zyntry/train/qwen3-4b-fixer-hardened-v2.yaml`: v2 SFT recipe.
+- `zyntry/train/qwen3-4b-fixer-hardened-v3.yaml`: v3 SFT recipe.
+- `zyntry/train/qwen3-4b-fixer-hardened-v4.yaml`: v4 SFT recipe.
 - `zyntry/train/modal_sft_hardened.py`: v1 Modal launcher.
 - `zyntry/train/modal_sft_hardened_v2.py`: v2 Modal launcher.
-- `zyntry/train/modal_eval.py`: evaluator with the `hardening` suite.
+- `zyntry/train/modal_sft_hardened_v3.py`: v3 Modal launcher.
+- `zyntry/train/modal_sft_hardened_v4.py`: v4 Modal launcher.
+- `zyntry/train/modal_eval.py`: evaluator with the `hardening` and challenge suites.
+- `zyntry/CHALLENGE.md`: the independent challenge sets and their results.
 
 ## Commands
 
@@ -132,21 +142,21 @@ python -m zyntry.eval.score --cases zyntry/eval/hardening_cases --model mock:ref
 python -m zyntry.eval.score --cases zyntry/eval/hardening_cases --model mock:broken
 ```
 
-Train the v2 combined adapter on Modal:
+Train the v4 combined adapter on Modal:
 
 ```powershell
-modal run zyntry/train/modal_sft_hardened_v2.py
+modal run zyntry/train/modal_sft_hardened_v4.py
 ```
 
 Evaluate a checkpoint on the hardening suite:
 
 ```powershell
 modal run zyntry/train/modal_eval.py::evaluate_suite \
-  --adapter /mnt/halo/checkpoints/qwen3-4b-fixer-hardened-v2/checkpoint-135 \
+  --adapter /mnt/halo/checkpoints/qwen3-4b-fixer-hardened-v4/checkpoint-150 \
   --suites hardening \
   --seeds "0" \
-  --max-new-tokens 2048 \
-  --tag-prefix v2-
+  --max-new-tokens 1536 \
+  --tag-prefix v4-
 ```
 
 ## Limits

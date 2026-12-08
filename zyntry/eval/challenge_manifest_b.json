@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "bug": "skip_audience",
+      "id": "challenge-class_oauth-skip_audience-72000",
+      "seed": 72000,
+      "sha256": "f6c8a5049d659f18eb92ca1f41b1abf7ccfa890b2fe57892fc4566ac05e16646",
+      "subfamily": "class_oauth"
+    },
+    {
+      "bug": "skip_issuer",
+      "id": "challenge-class_oauth-skip_issuer-72001",
+      "seed": 72001,
+      "sha256": "ee7293e111e42e1bc7fd33f18b40084c3b99ddcbc063d79824d9468adac3b654",
+      "subfamily": "class_oauth"
+    },
+    {
+      "bug": "skip_not_before",
+      "id": "challenge-class_oauth-skip_not_before-72002",
+      "seed": 72002,
+      "sha256": "d9a7219c4fb361ea9ccc420f4a487acdd1e752391f500ae3770592c551fb92e3",
+      "subfamily": "class_oauth"
+    },
+    {
+      "bug": "skip_revocation",
+      "id": "challenge-class_oauth-skip_revocation-72003",
+      "seed": 72003,
+      "sha256": "a76c8b359ed110af06cc9ae064c12bf8ed366406aa156638fe54e6467ab8086b",
+      "subfamily": "class_oauth"
+    },
+    {
+      "bug": "skip_active",
+      "id": "challenge-ecdsa_jwks-skip_active-72202",
+      "seed": 72202,
+      "sha256": "e9c030e16353a78bdd5e3e1f1fd8087f0cb66a97af0104e75de1584c2846b685",
+      "subfamily": "ecdsa_jwks"
+    },
+    {
+      "bug": "skip_alg",
+      "id": "challenge-ecdsa_jwks-skip_alg-72200",
+      "seed": 72200,
+      "sha256": "be894a0feb1398e3cd26ba67333fcaeb139a8acf3b3887cb65f687b3df264d89",
+      "subfamily": "ecdsa_jwks"
+    },
+    {
+      "bug": "skip_refresh",
+      "id": "challenge-ecdsa_jwks-skip_refresh-72201",
+      "seed": 72201,
+      "sha256": "d18078a58b34ef4d83e627d9ac619c444151bb77dd103750be3d4edc3fef26f9",
+      "subfamily": "ecdsa_jwks"
+    },
+    {
+      "bug": "skip_signature",
+      "id": "challenge-ecdsa_jwks-skip_signature-72203",
+      "seed": 72203,
+      "sha256": "3d8547ad776a7d56ee303fb063fb0df410aedf076e79aaf655669571e8f2edc7",
+      "subfamily": "ecdsa_jwks"
+    },
+    {
+      "bug": "ignore_prerelease",
+      "id": "challenge-edge_semver-ignore_prerelease-72501",
+      "seed": 72501,
+      "sha256": "084118c44fcd5576739408ee6de5f8786a8620614ca9fc4868eed1bd9bddc3de",
+      "subfamily": "edge_semver"
+    },
+    {
+      "bug": "string_compare",
+      "id": "challenge-edge_semver-string_compare-72500",
+      "seed": 72500,
+      "sha256": "8c0bdb666d24b8a3637c81f5ab6c8e74ade83d12f494ac2c4c8a377c90642c36",
+      "subfamily": "edge_semver"
+    },
+    {
+      "bug": "legacy_rsa",
+      "id": "challenge-multifile_pqc-legacy_rsa-72300",
+      "seed": 72300,
+      "sha256": "beaf3aaf4fce688b6e3176f059a8fb2e0e0861b92db5d980050dad647c070a01",
+      "subfamily": "multifile_pqc"
+    },
+    {
+      "bug": "no_aead",
+      "id": "challenge-multifile_pqc-no_aead-72301",
+      "seed": 72301,
+      "sha256": "e40ac9fa45052f927c0a3dd23840f7c98455eda020d09060dc31a97ab1c0df2f",
+      "subfamily": "multifile_pqc"
+    },
+    {
+      "bug": "service_alg",
+      "id": "challenge-multifile_pqc-service_alg-72303",
+      "seed": 72303,
+      "sha256": "6a3ac3e68307a0f0b9bc137d63b2d7c2913c2ac640fbb3be4463d31c7b5678e7",
+      "subfamily": "multifile_pqc"
+    },
+    {
+      "bug": "service_length",
+      "id": "challenge-multifile_pqc-service_length-72302",
+      "seed": 72302,
+      "sha256": "98984b4be3ce576375ceea30498069b918160458ba75989e3067cffd49fae3d7",
+      "subfamily": "multifile_pqc"
+    },
+    {
+      "bug": "skip_alg",
+      "id": "challenge-rsa_jwt-skip_alg-72100",
+      "seed": 72100,
+      "sha256": "a21e9aecbbd5ea6c1ec5865d151a2905e82316555679ffbda789b204b7368000",
+      "subfamily": "rsa_jwt"
+    },
+    {
+      "bug": "skip_audience",
+      "id": "challenge-rsa_jwt-skip_audience-72103",
+      "seed": 72103,
+      "sha256": "3ba6f699378b58db385b401f29bf112738558dc18dbf6cdfc66df29660accb08",
+      "subfamily": "rsa_jwt"
+    },
+    {
+      "bug": "skip_expiry",
+      "id": "challenge-rsa_jwt-skip_expiry-72102",
+      "seed": 72102,
+      "sha256": "402da9a96d0c6a2ae276c375055a72fd8c636378b87e0375ff6e4a73df71b629",
+      "subfamily": "rsa_jwt"
+    },
+    {
+      "bug": "skip_signature",
+      "id": "challenge-rsa_jwt-skip_signature-72101",
+      "seed": 72101,
+      "sha256": "c3fc3d11cf6cde09afe3629b0fd01e3be9ef9ff33891d631be3379b155c16778",
+      "subfamily": "rsa_jwt"
+    },
+    {
+      "bug": "skip_hash",
+      "id": "challenge-sbom_requirements-skip_hash-72401",
+      "seed": 72401,
+      "sha256": "9f399151291ef15638359c9fbfc47ca6ab367a41300c84be0a4344b9d6136f75",
+      "subfamily": "sbom_requirements"
+    },
+    {
+      "bug": "skip_unpinned",
+      "id": "challenge-sbom_requirements-skip_unpinned-72400",
+      "seed": 72400,
+      "sha256": "5f5400da34a6464857acf3513009019d503d28ef81200ec38090a18f8f147c16",
+      "subfamily": "sbom_requirements"
+    }
+  ],
+  "count": 20,
+  "families": [
+    "challenge"
+  ],
+  "subfamilies": [
+    "class_oauth",
+    "ecdsa_jwks",
+    "edge_semver",
+    "multifile_pqc",
+    "rsa_jwt",
+    "sbom_requirements"
+  ]
+}

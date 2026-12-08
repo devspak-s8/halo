@@ -30,9 +30,9 @@ The PQC sealed tests check functional round-trip, tampered input, wrong key,
 algorithm confusion, rejection of a legacy signature or ciphertext, the
 post-quantum key type, and that the old primitive is gone.
 
-The v2 adapter also covers a separate 38-case security hardening track. It is
-not part of the official 20-case score. The six controls map to current
-breach patterns:
+The v2, v3 and v4 adapters also cover a separate 38-case security hardening
+track. It is not part of the official 20-case score. The six controls map to
+current breach patterns:
 
 - `oauth_validation`: algorithm allowlist, signature, issuer, audience,
   expiry, not-before, and revocation by `jti`.
@@ -47,6 +47,14 @@ breach patterns:
 - `edge_patch`: numeric version order, introduced and fixed ranges, KEV
   priority, and unknown versions.
 
+The v3 and v4 adapters also cover three renamed challenge sets. They use a
+separate generator with six families: class-based OAuth, RSA JWT, ECDSA JWKS,
+multi-file PQC, SBOM requirements, and edge semver. The point is to test whether
+the Fixer follows new module and class names, multi-file boundaries, and fresh
+fixtures, not only the seed range it trained on. Challenge A exposed the gap:
+v2 passed the official and fresh sets at 20/20, then passed 7/20 on A, below the
+base model's 9/20.
+
 ## Result
 
 Measured on one Modal H100 with the public Halo 1.3.0 image, on 20 held-out
@@ -58,8 +66,10 @@ cases (seeds 9000-9019), greedy decoding, max 1536 new tokens, three repeats:
 | Fixer core adapter, checkpoint-60, 1,000 rows | 20/20 | 1.00 | 0.839 to 1.000 |
 | Combined v1, checkpoint-120, 2,200 rows | 20/20 | 1.00 | 0.839 to 1.000 |
 | Combined v2, checkpoint-135, 2,440 rows | 20/20 | 1.00 | 0.839 to 1.000 |
+| Combined v3, checkpoint-141, 2,560 rows | 20/20 | 1.00 | 0.839 to 1.000 |
+| Combined v4, checkpoint-150, 2,680 rows | 20/20 | 1.00 | 0.839 to 1.000 |
 
-Per family for the v2 adapter: `token_auth` 10/10 and `pqc_migration` 10/10.
+Per family for the v4 adapter: `token_auth` 10/10 and `pqc_migration` 10/10.
 The base model passes 7/10 and 2/10. The base model hallucinates the exact
 `cryptography` 50.0.1 APIs. The adapter fixes the factory calls, imports, key
 serialization, ECDSA path and expiry check.
@@ -67,8 +77,8 @@ serialization, ECDSA path and expiry check.
 The 20/20 is on held-out seeds but the same template families as training. It
 is not proof of general code migration. Fresh 20-case sets with seeds
 10000-10019 and 11000-11019, generated the same way, also pass 20/20 on all
-three repeats with the v2 adapter. The base model passes 9/20 on the official
-set and 9/20 on the second fresh set.
+three repeats with the v2, v3 and v4 adapters. The base model passes 9/20 on the
+official set and 9/20 on the second fresh set.
 
 The separate 38-case hardening suite, one case per bug variant, seed 0:
 
@@ -78,6 +88,8 @@ The separate 38-case hardening suite, one case per bug variant, seed 0:
 | Fixer core adapter, checkpoint-60 | 11/38 | 0.170 to 0.448 |
 | Combined v1, checkpoint-120, 2,200 rows | 32/38 | 0.696 to 0.926 |
 | Combined v2, checkpoint-135, 2,440 rows | 38/38 | 0.908 to 1.000 |
+| Combined v3, checkpoint-141, 2,560 rows | 38/38 | 0.908 to 1.000 |
+| Combined v4, checkpoint-150, 2,680 rows | 38/38 | 0.908 to 1.000 |
 
 The v1 six failures were three device-code cases (`skip_client`,
 `skip_compliant`, `skip_mfa`) and three DPoP cases (`no_ath`, `no_iat`,
@@ -89,6 +101,28 @@ dataset adds 240 rows for those eight variants, and v2 passes all 38.
 
 The harness checks are `mock:reference` 38/38 and `mock:broken` 0/38. Those are
 harness checks, not model results.
+
+The separate challenge sets, 20 cases each, one seed:
+
+| Model | Challenge A | Challenge B | Challenge C |
+| --- | --- | --- | --- |
+| Base Qwen3-4B-Instruct-2507 | 9/20 | not run | not run |
+| Combined v2, checkpoint-135, 2,440 rows | 7/20 | not run | not run |
+| Combined v3, checkpoint-141, 2,560 rows | 20/20 (trained) | 16/20 | 17/20 |
+| Combined v4, checkpoint-150, 2,680 rows | 20/20 (trained) | 20/20 (trained) | 19/20 (held out) |
+
+The v2 result on challenge A is the narrow-evaluation gap. The v3 adapter
+trained on challenge A and passed it, but still missed cases on the renamed B
+and C sets. Its failures were concentrated in the multi-file PQC cases and the
+edge version case. The v4 adapter trains on A and B and passes both at 20/20.
+On the held-out C set it passes 19/20. The one miss is the unauthenticated
+multi-file PQC unpack path: a tampered ciphertext fails on decoding rather than
+on authentication. The challenge sets are public, so they are benchmarks, not
+secret holdouts.
+
+The published v4 adapter was re-scored from its Hugging Face repository with the
+same command and three seeds: 20/20 on seeds 0, 1 and 2, 60/60 pooled. The
+repository's LFS SHA-256 matches the measured file.
 
 ## How to reproduce
 
@@ -104,13 +138,18 @@ Drop `--adapter-id` to score the base model: 9/20. Hardware: one H100.
 The 3 repeats are deterministic, so the interval is over the 20 cases in one
 run, not over the repeats.
 
-Training is reproducible from the public dataset. Download the 2,440-row file
-to the path the v2 recipe expects, then launch the Halo config:
+Training is reproducible from the public dataset. Download the 2,680-row file
+to the path the v4 recipe expects, then launch the Halo config:
 
 ```bash
-python -c "from huggingface_hub import hf_hub_download; hf_hub_download('devspak-s8/halo-fixer-dataset', 'train_hardened_v2.jsonl', repo_type='dataset', local_dir='zyntry/data/generated')"
-halo launch sft zyntry/train/qwen3-4b-fixer-hardened-v2.yaml --report_to=none
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('devspak-s8/halo-fixer-dataset', 'train_hardened_v4.jsonl', repo_type='dataset', local_dir='zyntry/data/generated')"
+halo launch sft zyntry/train/qwen3-4b-fixer-hardened-v4.yaml --report_to=none
 ```
+
+The challenge sets are generated by `zyntry/data/generate_challenge.py`,
+`zyntry/data/generate_challenge_b.py`, and
+`zyntry/data/generate_challenge_c.py`. The sealed cases are in
+`zyntry/eval/challenge_cases*` and in the dataset repository under `eval/`.
 
 Public artefacts:
 
@@ -128,6 +167,23 @@ V2 combined adapter:
 - 781.1s on one Modal H100.
 - Final train loss 0.01501.
 - Checkpoint-135.
+
+V3 combined adapter:
+
+- 2,560 rows: the v2 mix plus 120 rows from challenge A.
+- 141 optimizer steps, 3 epochs, 4096-token packing.
+- 794s on one Modal H100.
+- Final train loss 0.01582.
+- Checkpoint-141.
+
+V4 combined adapter:
+
+- 2,680 rows: the v2 mix plus 120 rows from challenge A and 120 rows from
+  challenge B.
+- 150 optimizer steps, 3 epochs, 4096-token packing.
+- 1142s on one Modal H100.
+- Final train loss 0.01519.
+- Checkpoint-150.
 
 Core adapter, checkpoint-60:
 
@@ -151,8 +207,10 @@ FIPS 203 and FIPS 204; the `cryptography` package implements them.
 
 ## Platforms used
 
-- **Modal:** one H100 for the 781.1s SFT and every evaluation, including the
-  38-case hardening suite. Metered cost $27.82; billed cost $0.00 under credits.
+- **Modal:** one H100 for the 1142s v4 SFT and every evaluation, including the
+  38-case hardening suite, the three challenge sets, and a re-score of the
+  published Hugging Face adapter. Metered cost $50.52; billed cost $0.00 under
+  credits.
 - **White Circle:** Halo 1.3.0 image, competition harness, and submission
   pipeline.
 - **Hugging Face:** hosted the public adapter, dataset, and writeup Space.
@@ -166,7 +224,13 @@ FIPS 203 and FIPS 204; the `cryptography` package implements them.
 The held-out core cases use the same template families as training. The sealed
 tests check functional behavior, not side channels, key management, protocol
 design or supply chain. The 20/20 on two fresh sets is encouraging but still
-template-generated. The 38 hardening cases are also template-generated and test
+template-generated. The three challenge sets are also template-generated. They
+test whether the Fixer follows renamed modules, class methods, multi-file
+boundaries and fresh fixtures; they do not test arbitrary Python or new
+libraries. On the third renamed set, held out from v4, the adapter passes 19/20.
+The miss is a multi-file ML-KEM unpack path that returns unauthenticated
+plaintext; a tampered ciphertext fails on decoding rather than on
+authentication. That is an open security property and a real limit. The 38 hardening cases are also template-generated and test
 the named controls and API use, not real deployments. The hardening tests do not
 check timing side channels, key custody, hardware roots of trust, network
 policy enforcement, or incident response. The OAuth, JWKS and DPoP cases use

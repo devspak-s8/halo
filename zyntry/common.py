@@ -51,13 +51,24 @@ def run_sealed_tests(
         root = Path(tmp)
         for name, src in {**files, **tests}.items():
             (root / name).write_text(src, encoding="utf-8")
-        proc = subprocess.run(
-            [sys.executable, "-m", "unittest", "-v"],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-m", "unittest", "-v"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired as exc:
+            stdout = exc.stdout or ""
+            stderr = exc.stderr or ""
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", "replace")
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", "replace")
+            detail = (stdout + stderr).strip()
+            note = f"sealed tests timed out after {timeout}s"
+            return False, f"{note}\n{detail}".strip()
         return proc.returncode == 0, (proc.stdout + proc.stderr).strip()
 
 

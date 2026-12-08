@@ -67,6 +67,18 @@ image = (
         str(REPO_ROOT / "zyntry/eval/hardening_cases"),
         "/workspace/zyntry/eval/hardening_cases",
     )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/challenge_cases"),
+        "/workspace/zyntry/eval/challenge_cases",
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/challenge_cases_b"),
+        "/workspace/zyntry/eval/challenge_cases_b",
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "zyntry/eval/challenge_cases_c"),
+        "/workspace/zyntry/eval/challenge_cases_c",
+    )
 )
 
 app = modal.App(APP_NAME, image=image)
@@ -77,6 +89,9 @@ SUITES = {
     "fresh-a": "zyntry/eval/fresh_cases",
     "fresh-b": "zyntry/eval/fresh_cases_b",
     "hardening": "zyntry/eval/hardening_cases",
+    "challenge": "zyntry/eval/challenge_cases",
+    "challenge-b": "zyntry/eval/challenge_cases_b",
+    "challenge-c": "zyntry/eval/challenge_cases_c",
 }
 
 
@@ -218,13 +233,46 @@ def evaluate_suite(
 
 
 @app.local_entrypoint()
+def spawn_suite(
+    adapter: str = "",
+    seeds: str = "0",
+    max_new_tokens: int = 1536,
+    suites: str = "official",
+    tag_prefix: str = "",
+) -> None:
+    """Spawn a suite evaluation and return without waiting for it."""
+    call = evaluate_suite.spawn(
+        adapter=adapter,
+        seeds=seeds,
+        max_new_tokens=max_new_tokens,
+        suites=suites,
+        tag_prefix=tag_prefix,
+    )
+    print(f"spawned {call}")
+
+
+@app.local_entrypoint()
 def main(
     adapter: str = "",
     seeds: str = "0 1 2",
     cases: str = "zyntry/eval/cases",
     tag: str = "",
     max_new_tokens: int = 1536,
+    suite: str = "",
+    tag_prefix: str = "",
 ) -> None:
+    if suite:
+        print(
+            "REPORT",
+            evaluate_suite.remote(
+                adapter=adapter,
+                seeds=seeds,
+                suites=suite,
+                tag_prefix=tag_prefix,
+                max_new_tokens=max_new_tokens,
+            ),
+        )
+        return
     print(
         "REPORT",
         evaluate.remote(
